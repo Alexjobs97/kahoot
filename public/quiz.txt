@@ -1215,3 +1215,574 @@ a. Peritonite
 b. Colica biliare
 c. Appendicite
 d. Ritenzione urinaria
+
+10) Qual è il percorso corretto dell'urina, dalla formazione all'emissione?
+a. Rene, ureteri, vescica, uretra
+b. Rene, uretra, vescica, ureteri
+c. Rene, vescica, ureteri, uretra
+d. Ureteri, rene, vescica, uretra
+
+10) Quale insieme di funzioni appartiene al rene?
+a. Regolazione di liquidi, elettroliti ed equilibrio acido-base; produzione di eritropoietina e renina
+b. Produzione di bile e di insulina; regolazione della glicemia
+c. Produzione di adrenalina e di ormoni sessuali; regolazione del ritmo cardiaco
+d. Eliminazione dell'anidride carbonica e produzione di surfattante
+
+10) Perché le infezioni delle basse vie urinarie sono più frequenti nelle donne?
+a. Perché l'uretra è più corta e più vicina a ano e vagina
+b. Perché l'uretra è più lunga e meno protetta
+c. Perché i reni sono più piccoli e filtrano meno
+d. Perché la vescica è più bassa e si svuota meno
+
+10) Qual è la causa più frequente di ritenzione urinaria acuta in un uomo anziano?
+a. L'ingrossamento benigno della prostata
+b. La presenza di calcoli nella colecisti
+c. L'ingrossamento dei reni
+d. Il diabete insipido
+
+10) Cosa indica il termine ematuria?
+a. Presenza di sangue nelle urine
+b. Dolore o bruciore durante la minzione
+c. Emissione di urina molto abbondante
+d. Assenza totale di emissione di urina
+
+10) Qual è la differenza tra anuria e ritenzione urinaria acuta?
+a. Nell'anuria il rene non produce urina e la vescica è vuota; nella ritenzione l'urina c'è ma non viene emessa, con dolore sovrapubico
+b. Nell'anuria la vescica è piena e dolente; nella ritenzione il rene non produce urina
+c. Sono sinonimi, con differenze solo nella durata del quadro
+d. L'anuria riguarda solo le donne, la ritenzione solo gli uomini
+
+10) Quale caratteristica distingue l'insufficienza renale acuta da quella cronica?
+a. L'acuta è improvvisa e spesso reversibile; la cronica è progressiva e in genere irreversibile
+b. L'acuta è progressiva e irreversibile; la cronica è improvvisa e reversibile
+c. L'acuta compare solo nei dializzati; la cronica solo negli anziani
+d. L'acuta non provoca mai oliguria; la cronica la provoca sempre
+
+10) Quale quadro è tipico di una insufficienza renale cronica avanzata?
+a. Edemi, ipertensione, astenia, pallore da anemia, prurito, ridotta diuresi
+b. Poliuria con forte sete, calo di peso e alito acetonico
+c. Dolore lancinante al fianco con agitazione ed ematuria
+d. Febbre alta con brividi, tosse e dolore pleurico
+
+10) Cos'è la fistola arterovenosa (FAV)?
+a. Un collegamento chirurgico tra un'arteria e una vena, di solito all'avambraccio, che permette un accesso adeguato per l'emodialisi
+b. Un catetere inserito in una vena centrale per infondere farmaci
+c. Una protesi che sostituisce una parte del rene
+d. Una derivazione chirurgica dell'intestino verso la parete addominale
+
+10) Quale azione va evitata sul braccio con la FAV?
+a. Misurare la pressione, applicare lacci o stringere con bracciali o indumenti
+b. Controllare la presenza del fremito
+c. Proteggerlo da urti durante la mobilizzazione
+d. Mantenerlo pulito e visibile
+
+10) Un dializzato ha saltato più sedute consecutive. Quale complicazione è più temibile?
+a. Iperkaliemia con rischio di aritmie, e sovraccarico di liquidi con edema polmonare
+b. Ipoglicemia grave con convulsioni
+c. Ipertermia con delirio
+d. Iposodiemia con ritenzione di acqua nei tessuti
+
+10) Come funziona la dialisi peritoneale?
+a. Una soluzione viene introdotta nella cavità peritoneale tramite un catetere addominale e il peritoneo funge da membrana filtrante
+b. Il sangue viene prelevato da una fistola e filtrato da una macchina esterna
+c. Un farmaco assunto per bocca fa eliminare le scorie con le feci
+d. Il rene viene stimolato con impulsi elettrici esterni
+
+10/15) Un paziente in dialisi peritoneale ha dolore addominale, febbre e liquido di scarico torbido. Cosa fa il soccorritore?
+a. Segnala alla Centrale la possibile peritonite, non manipola né scollega il catetere, conserva la sacca e prepara il trasporto
+b. Scollega il catetere, elimina la sacca e lava il sito
+c. Irriga il catetere con acqua per liberarlo
+d. Applica una borsa calda sull'addome per ridurre il dolore
+
+10) Dove va posizionata la sacca di raccolta di un catetere vescicale durante il trasporto?
+a. Sotto il livello della vescica, senza appoggiarla a terra e senza pieghe o trazioni del tubo
+b. Sopra il livello della vescica, per favorire il drenaggio
+c. Appoggiata sull'addome del paziente, per evitare che si sposti
+d. Clampata e posta a livello della vescica, per non perdere urina
+
+10) Durante la mobilizzazione il catetere vescicale si sfila parzialmente. Cosa si fa?
+a. Non lo si reinserisce né lo si tira: si protegge la zona e si informa la Centrale
+b. Lo si reinserisce subito, per evitare la ritenzione
+c. Lo si estrae del tutto, per ridurre il dolore
+d. Lo si fissa con un cerotto nella posizione raggiunta
+
+10) Nella sacca di un catetere vescicale si vede urina molto scura con striature di sangue. Cosa si fa?
+a. Si segnalano alla Centrale colore, aspetto e quantità, senza svuotare né eliminare la sacca
+b. Si svuota la sacca e si prosegue senza altre azioni
+c. Si lava il catetere con acqua per eliminare i coaguli
+d. Si clampa il catetere finché il colore non torna normale
+
+10) Entro quanto tempo dall'esordio del dolore si hanno le maggiori probabilità di salvare un testicolo con torsione?
+a. Entro circa 6 ore
+b. Entro circa 24 ore
+c. Entro circa 48 ore
+d. Entro circa 1 settimana
+
+10) Quale quadro orienta verso una torsione testicolare piuttosto che verso un'infiammazione?
+a. Esordio improvviso, nausea e vomito, testicolo alto e molto dolente, dolore non migliorato dal sollevamento dello scroto
+b. Esordio graduale in più giorni, febbre, bruciore urinario, dolore che migliora sollevando lo scroto
+c. Dolore lieve e intermittente, senza gonfiore, che regredisce con il riposo
+d. Dolore alla minzione con secrezione dal meato urinario
+
+9) Dove avviene il principale assorbimento dei nutrienti?
+a. Nell'intestino tenue, soprattutto digiuno e ileo
+b. Nello stomaco, per l'azione del succo gastrico
+c. Nel colon, dove si formano le feci
+d. Nell'esofago, durante la deglutizione
+
+9) Cos'è la malattia da reflusso gastroesofageo (MRGE)?
+a. Il risalire di contenuto gastrico acido nell'esofago per l'insufficienza dello sfintere esofageo inferiore
+b. L'infiammazione cronica del colon con diarrea
+c. L'ulcera della parete dello stomaco con sanguinamento
+d. Il restringimento del piloro con vomito ripetuto
+
+9/2) Un paziente con reflusso noto ha un dolore retrosternale oppressivo con sudorazione e irradiazione al braccio. Come ci si comporta?
+a. Si tratta come possibile evento cardiaco, senza attribuire il quadro al reflusso
+b. Si attribuisce al reflusso, visto che è noto, e si consiglia un antiacido
+c. Si considera un problema gastrico e si rimanda alla visita del curante
+d. Si valuta il quadro solo dopo aver misurato la saturazione
+
+9) In quale quadrante dell'addome si trova prevalentemente il fegato?
+a. Superiore destro (ipocondrio destro)
+b. Superiore sinistro (ipocondrio sinistro)
+c. Inferiore destro (fossa iliaca destra)
+d. Inferiore sinistro (fossa iliaca sinistra)
+
+9) Cosa significa "alvo chiuso a feci e gas"?
+a. Mancata emissione di feci e di gas, che fa sospettare un'occlusione intestinale
+b. Emissione di feci liquide e frequenti
+c. Presenza di feci nere e picee
+d. Emissione di feci con sangue rosso vivo
+
+9) Cosa indica l'ittero?
+a. Colorazione gialla di cute e sclere per aumento della bilirubina, spesso legata a fegato e vie biliari
+b. Colorazione bluastra di cute e labbra per carenza di ossigeno
+c. Colorazione rossa e calda della cute per vasodilatazione
+d. Colorazione pallida e fredda della cute per ipoperfusione
+
+9) Perché in un addome acuto non si danno cibo né bevande?
+a. Perché potrebbe essere necessario un intervento chirurgico urgente e si aumenta il rischio di vomito
+b. Perché il cibo peggiora sempre il dolore in modo irreversibile
+c. Perché l'intestino non è in grado di assorbire alcun liquido
+d. Perché le bevande abbassano la pressione arteriosa
+
+9/17) Con un paziente stomizzato, quale comportamento è corretto?
+a. Rispettare la privacy, non strappare la placca, evitare pressioni sul sacchetto e segnalare una stomia di colore viola o nero o sanguinante
+b. Svuotare e sostituire il sacchetto in ogni caso, come prima manovra
+c. Rimuovere la placca per controllare la stomia a ogni intervento
+d. Premere sulla stomia per ridurre l'eventuale fuoriuscita
+
+8) Quale ruolo ha l'insulina?
+a. Favorisce l'ingresso del glucosio nelle cellule, riducendo la glicemia
+b. Stimola il fegato a liberare glucosio, aumentando la glicemia
+c. Aumenta la produzione di glucosio da parte del rene
+d. Riduce l'assorbimento intestinale del glucosio
+
+8) Quale ormone ha un effetto iperglicemizzante?
+a. Il glucagone
+b. L'insulina
+c. L'eritropoietina
+d. La renina
+
+8) Quale affermazione sul diabete di tipo 2 è corretta?
+a. Prevale la resistenza all'insulina, è frequente negli adulti in sovrappeso e può essere trattato anche con farmaci per bocca
+b. Richiede sempre e fin dall'esordio una terapia insulinica
+c. È una malattia autoimmune che distrugge le cellule del pancreas
+d. Compare quasi esclusivamente in età pediatrica
+
+8) Quale tra questi elementi è una complicanza cronica del diabete?
+a. Retinopatia, nefropatia, neuropatia e malattie cardiovascolari
+b. Ipoglicemia grave
+c. Chetoacidosi diabetica
+d. Coma iperosmolare
+
+8) Un paziente diabetico ha una sospetta crisi iperglicemica. Cosa fa il soccorritore?
+a. Allerta la Centrale, monitora coscienza e parametri, mantiene libere le vie aeree e non dà insulina né altri farmaci
+b. Somministra insulina per correggere la glicemia
+c. Fa bere acqua e zucchero in abbondanza
+d. Attende un miglioramento spontaneo prima di chiamare
+
+8) Un diabetico cosciente ha sintomi di ipoglicemia e la Centrale è d'accordo. Cosa può consigliare il soccorritore?
+a. Di far misurare la glicemia con il proprio glucometro e, se è bassa e il paziente è cosciente, di far assumere zuccheri semplici per bocca
+b. Di assumere la propria insulina per stabilizzare i valori
+c. Di mangiare un pasto abbondante ricco di grassi
+d. Di restare a riposo senza assumere nulla finché non arriva il medico
+
+8/12) Perché non si dà zucchero per bocca a un diabetico incosciente?
+a. Per il rischio di aspirazione e di ostruzione delle vie aeree
+b. Perché lo zucchero per bocca non viene assorbito
+c. Perché lo zucchero peggiora l'ipoglicemia
+d. Perché l'ipoglicemia nell'incosciente non esiste
+
+8/4) Un diabetico ha un improvviso deficit di forza al braccio sinistro e difficoltà a parlare. Cosa si deve considerare?
+a. Che possa essere un ictus oppure un'ipoglicemia: si allerta la Centrale e si procede come per sospetto ictus
+b. Che sia sicuramente un'ipoglicemia, da trattare con zucchero
+c. Che sia sicuramente un ictus e che quindi non occorra alcuna verifica
+d. Che sia una crisi epilettica, da gestire con la sola osservazione
+
+4) Quali strutture formano il sistema nervoso centrale?
+a. Encefalo e midollo spinale
+b. Nervi cranici e nervi spinali
+c. Gangli e plessi del sistema autonomo
+d. Encefalo e nervi periferici
+
+4) Quali risposte valuta la Glasgow Coma Scale?
+a. Apertura degli occhi, risposta verbale e risposta motoria
+b. Pupille, polso e respiro
+c. Orientamento, memoria e attenzione
+d. Vigilanza, risposta alla voce e risposta al dolore
+
+4) Un paziente apre gli occhi alla voce, risponde con parole inappropriate e localizza il dolore. Quale punteggio GCS ha?
+a. 11
+b. 9
+c. 12
+d. 10
+
+4) Qual è la differenza tra ictus ischemico ed emorragico?
+a. L'ischemico è causato dall'occlusione di un vaso cerebrale; l'emorragico dalla rottura di un vaso con sanguinamento
+b. L'ischemico è causato dalla rottura di un vaso; l'emorragico dall'occlusione
+c. L'ischemico è molto più raro; l'emorragico è la forma più frequente
+d. Sono due nomi della stessa condizione
+
+4) Come si valuta il braccio nella scala di Cincinnati?
+a. Si chiede di tenere entrambe le braccia tese davanti a sé a occhi chiusi per circa 10 secondi, osservando se un braccio scende
+b. Si misura la forza di stretta di mano con un dinamometro
+c. Si controlla il polso radiale di entrambi i polsi
+d. Si chiede di toccarsi il naso con l'indice a occhi aperti
+
+4) Qual è l'informazione più importante da raccogliere in un sospetto ictus?
+a. L'orario di esordio dei sintomi, o l'ultima volta in cui il paziente era sicuramente in buone condizioni
+b. L'orario dell'ultimo pasto
+c. Il peso corporeo del paziente
+d. L'elenco dei farmaci assunti nell'ultimo mese
+
+4) Perché i soccorritori non danno aspirina a un paziente con sospetto ictus?
+a. Perché non possono somministrare farmaci e perché in un ictus emorragico potrebbe essere dannosa
+b. Perché l'aspirina è efficace solo nell'ictus emorragico
+c. Perché l'aspirina provoca sempre convulsioni
+d. Perché l'aspirina ha effetto solo se somministrata dopo 24 ore
+
+4) Quale gruppo di azioni è corretto in un sospetto ictus?
+a. Allertare subito la Centrale, annotare l'orario di esordio, nulla per bocca, ossigeno solo se indicato, trasporto rapido verso l'ospedale idoneo
+b. Far bere un po' d'acqua per verificare la deglutizione, poi attendere l'evoluzione dei sintomi
+c. Mantenere il paziente a riposo a domicilio per qualche ora per valutare la regressione dei sintomi
+d. Far assumere la terapia abituale e rivalutare dopo un'ora
+
+4) Perché un TIA, anche se i sintomi sono regrediti, richiede comunque l'allerta della Centrale?
+a. Perché espone a un alto rischio di ictus completo nelle ore e nei giorni successivi
+b. Perché è sempre un ictus emorragico mascherato
+c. Perché la regressione dei sintomi dimostra un danno già irreversibile
+d. Perché è una forma di epilessia
+
+4) Cos'è l'epilessia?
+a. Una malattia neurologica con crisi ricorrenti dovute a scariche anomale e sincrone dei neuroni
+b. Una malattia infettiva del sistema nervoso centrale
+c. Una malattia psichiatrica con perdita di contatto con la realtà
+d. Un'alterazione transitoria del flusso cerebrale con deficit focale
+
+4/16) Quale quadro è tipico di una crisi di assenza?
+a. Interruzione di pochi secondi della coscienza con sguardo fisso, senza caduta e senza ricordo dell'episodio, tipica dei bambini
+b. Rigidità generalizzata con caduta, seguita da scosse ritmiche e sonnolenza
+c. Perdita di coscienza prolungata con risposta al dolore conservata
+d. Movimenti improvvisi e ripetuti di un solo arto con coscienza conservata
+
+4) Quali sono le fasi di una crisi tonico-clonica generalizzata?
+a. Fase tonica (rigidità, apnea, cianosi), fase clonica (scosse ritmiche) e fase post-critica (sonnolenza e confusione)
+b. Fase clonica (scosse), fase tonica (rigidità) e fase post-critica
+c. Fase prodromica (febbre), fase tonica e fase di guarigione
+d. Fase di assenza, fase clonica e fase di recupero immediato
+
+4) Come si comporta il soccorritore durante una crisi tonico-clonica?
+a. Protegge la persona da urti, sistema qualcosa di morbido sotto il capo, non la trattiene, non mette nulla in bocca e annota la durata
+b. La trattiene con forza per limitare le scosse
+c. Inserisce un oggetto rigido tra i denti per proteggere la lingua
+d. Le fa bere acqua per interrompere la crisi
+
+4/12) Terminata la crisi t-c, la persona è incosciente ma respira. Cosa si fa?
+a. Posizione laterale di sicurezza, controllo di vie aeree e respiro, rivalutazione continua; la sonnolenza post-critica è normale
+b. La si mette seduta e le si fa bere acqua
+c. La si lascia supina e si controlla solo il polso
+d. Si interrompe la valutazione, perché la crisi è finita
+
+4) Quando si parla di stato di male epilettico?
+a. Quando una crisi dura oltre 5 minuti o più crisi si susseguono senza recupero della coscienza
+b. Quando una crisi dura più di 30 secondi
+c. Quando compaiono due crisi in una settimana
+d. Quando la crisi si accompagna a febbre alta
+
+4) Cos'è la demenza?
+a. Un declino progressivo e persistente delle funzioni cognitive (memoria, orientamento, linguaggio) che compromette l'autonomia
+b. La normale perdita di memoria legata all'invecchiamento
+c. Una malattia psichiatrica acuta con deliri e allucinazioni
+d. Una perdita di memoria transitoria dopo un evento stressante
+
+4/17) Un anziano con demenza è improvvisamente più confuso e agitato da un giorno. Cosa si deve considerare?
+a. Un possibile delirium da causa acuta (infezione, dolore, disidratazione, ipoglicemia), da segnalare alla Centrale
+b. La normale evoluzione della demenza, che non richiede azioni
+c. Solo uno stato d'ansia da calmare con la voce
+d. Un effetto dell'ambiente, che si risolve spostandolo
+
+4/17) Quale approccio comunicativo è appropriato con un paziente con demenza?
+a. Avvicinarsi di fronte, presentarsi, usare frasi brevi e semplici, tono calmo, una richiesta alla volta
+b. Parlare velocemente e con tono autoritario, per farsi obbedire
+c. Contraddire le sue convinzioni per riportarlo alla realtà
+d. Usare frasi lunghe e ricche di dettagli, per spiegare bene la situazione
+
+10) Quale caratteristica dell'uretra maschile spiega la frequenza della ritenzione urinaria nell'uomo anziano?
+a. È lunga e attraversa la prostata, che ingrossandosi può comprimerla
+b. È molto corta e può occludersi per calcoli renali
+c. Passa attraverso la vescica ed è influenzata dal volume urinario
+d. Ha un decorso rettilineo che favorisce il ristagno di urina
+
+10/15) Quale presentazione è frequente di infezione urinaria in un paziente molto anziano?
+a. Confusione improvvisa, cadute e febbre o febbricola, anche senza bruciore urinario
+b. Sempre bruciore intenso e dolore al fianco
+c. Dolore oppressivo al torace con sudorazione
+d. Ittero con feci chiare
+
+10) Un paziente con colica renale è agitato e vomita. Cosa fa il soccorritore?
+a. Lo lascia in posizione antalgica, monitora i parametri, non dà nulla per bocca né farmaci e informa la Centrale
+b. Gli fa assumere un analgesico da banco e ne attende l'effetto
+c. Lo mette supino immobile con le gambe sollevate
+d. Gli fa bere molta acqua per favorire l'espulsione del calcolo
+
+10) Un paziente a fine seduta di emodialisi ha vertigini, crampi e pressione bassa. Quale causa è tipica?
+a. Una rimozione eccessiva di liquidi durante la seduta
+b. Un sovraccarico di liquidi dovuto a una seduta incompleta
+c. Un'ipoglicemia causata dalla perdita di glucosio con la dialisi
+d. Un'iperkaliemia dovuta a una seduta saltata
+
+10) Quale vantaggio ha la dialisi peritoneale rispetto all'emodialisi?
+a. Può essere eseguita a domicilio dal paziente, con maggiore autonomia
+b. È più rapida e richiede una sola seduta a settimana
+c. Non richiede alcun catetere
+d. Non comporta alcun rischio infettivo
+
+10) Quale quadro suggerisce un globo vescicale?
+a. Massa sovrapubica tesa e dolente, forte stimolo a urinare con incapacità di farlo, agitazione
+b. Addome piatto e morbido con dolore lombare lancinante
+c. Edemi alle caviglie con urine molto scarse e addome indolente
+d. Dolore al fianco irradiato ai genitali con ematuria
+
+10) Quale comportamento è sbagliato con un paziente in ritenzione urinaria acuta?
+a. Fargli bere grandi quantità di liquidi per stimolare la diuresi
+b. Raccogliere l'ora dell'ultima minzione e le terapie assunte
+c. Metterlo in una posizione comoda
+d. Informare la Centrale sulle sue condizioni
+
+10/15) Qual è il rischio principale di un catetere vescicale a permanenza?
+a. L'infezione delle vie urinarie
+b. L'ipertensione arteriosa
+c. L'embolia polmonare
+d. L'ittero
+
+10) Un giovane ha una sospetta torsione testicolare. Cosa fa il soccorritore?
+a. Organizza un trasporto rapido, non dà nulla per bocca, non applica calore né tenta manovre e informa la Centrale
+b. Applica una borsa calda e attende che il dolore passi
+c. Tenta di riposizionare il testicolo con una manovra manuale
+d. Lo lascia a casa con riposo e osservazione per qualche ora
+
+9) Cosa avviene nello stomaco?
+a. Il cibo si mescola con il succo gastrico acido e inizia la digestione delle proteine
+b. Avviene il principale assorbimento dei nutrienti
+c. Viene riassorbita l'acqua e si formano le feci
+d. Viene prodotta la bile
+
+9) Qual è la funzione della bile?
+a. Emulsionare i grassi per facilitarne digestione e assorbimento
+b. Digerire le proteine
+c. Neutralizzare l'acido dello stomaco
+d. Produrre insulina
+
+9/3) Quale struttura impedisce al cibo di entrare nelle vie aeree durante la deglutizione?
+a. L'epiglottide, che chiude la laringe
+b. Il cardias, che chiude lo stomaco
+c. L'ugola, che chiude la trachea
+d. Il piloro, che chiude il duodeno
+
+9) Quale quadro è tipico del reflusso gastroesofageo?
+a. Bruciore retrosternale e rigurgito acido, peggiori da sdraiati o dopo i pasti
+b. Dolore trafittivo a barra irradiato al dorso
+c. Feci nere e picee con vertigini
+d. Dolore colico con alvo chiuso a feci e gas
+
+9) Quale posizione tende a ridurre i sintomi del reflusso in un paziente stabile?
+a. Semiseduta, con il busto sollevato
+b. Supina piatta
+c. Prona
+d. Supina con le gambe sollevate
+
+9) In quante regioni si divide l'addome ?
+a. In 4 regioni
+b. In 2 regioni
+c. In 6 regioni
+d. In 5 regioni
+
+9) Quale organo si trova prevalentemente nel quadrante superiore sinistro?
+a. La milza
+b. Il fegato
+c. L'appendice
+d. La colecisti
+
+9) Cos'è l'ematochezia?
+a. L'emissione di sangue rosso vivo con le feci, di solito da un sanguinamento del tratto basso
+b. Il vomito di sangue digerito, simile a fondi di caffè
+c. L'emissione di feci nere e picee
+d. La presenza di sangue nelle urine
+
+9) Quale caratteristica ha il dolore addominale "colico"?
+a. È ondulante, a crampi, con intervalli, e il paziente è agitato e cerca una posizione di sollievo
+b. È continuo e fisso, peggiora con il movimento e il paziente sta immobile
+c. È sordo e lieve, con addome rigido e paziente immobile
+d. È improvviso, "a coltellata", con difesa addominale
+
+9/4) Un paziente ha vomito "a getto", senza nausea precedente, e cefalea intensa. Cosa suggerisce?
+a. Una possibile causa neurologica, con aumento della pressione intracranica
+b. Una gastroenterite virale tipica
+c. Una colica biliare
+d. Un reflusso gastroesofageo
+
+9) Quale funzione principale ha il colon?
+a. Riassorbire acqua ed elettroliti, formando le feci
+b. Digerire i grassi con la bile
+c. Produrre il succo gastrico
+d. Assorbire la maggior parte delle proteine
+
+8) Quale valore di glicemia a digiuno è considerato normale?
+a. Circa 70-100 mg/dL
+b. Circa 40-60 mg/dL
+c. Circa 120-160 mg/dL
+d. Circa 150-200 mg/dL
+
+8) Cos'è il diabete mellito?
+a. Una malattia cronica con glicemia elevata per carenza o ridotta efficacia dell'insulina
+b. Un'infezione del pancreas con febbre
+c. Una malattia renale con perdita di glucosio
+d. Una carenza di glucagone con ipoglicemia cronica
+
+8) Quale dispositivo può portare un diabetico per monitorare la glicemia in continuo?
+a. Un sensore sottocutaneo applicato alla cute
+b. Un pacemaker sottocutaneo
+c. Un registratore ECG portatile
+d. Un saturimetro da dito
+
+8) Un diabetico ha una pompa per insulina. Cosa fa il soccorritore?
+a. Ne segnala la presenza alla Centrale, non la modifica e segue le indicazioni ricevute
+b. La spegne e la rimuove subito per sicurezza
+c. Cambia le impostazioni per ridurre la dose
+d. La scollega e la lascia a casa
+
+8/2) Cosa può significare la neuropatia diabetica per il soccorritore?
+a. Ridotta sensibilità, per cui lesioni e anche un infarto possono non dare un dolore tipico
+b. Maggiore sensibilità al dolore, con quadri sempre eclatanti
+c. Maggiore resistenza all'ipoglicemia
+d. Riduzione del rischio cardiovascolare
+
+8/4) Quale tra questi sintomi compare tardivamente nell'ipoglicemia?
+a. Confusione, alterazione del comportamento, perdita di coscienza, convulsioni
+b. Tremori
+c. Sudorazione fredda
+d. Tachicardia e senso di fame
+
+4) Quali sono le tre parti principali dell'encefalo?
+a. Cervello, cervelletto, tronco encefalico
+b. Cervello, midollo spinale, gangli
+c. Cervelletto, midollo osseo, meningi
+d. Cervello, tronco encefalico, midollo spinale
+
+4) Quale funzione è controllata dal tronco encefalico?
+a. Le funzioni vitali, come respiro e attività cardiaca
+b. Il linguaggio e la memoria
+c. La coordinazione fine dei movimenti
+d. L'elaborazione dei dati visivi
+
+4) Quale vantaggio ha la GCS rispetto alla scala AVPU?
+a. È più dettagliata, assegna un punteggio numerico e permette di seguire meglio le variazioni nel tempo
+b. È più rapida da eseguire in emergenza
+c. Valuta anche le pupille e i parametri vitali
+d. Non richiede stimoli dolorosi in nessun caso
+
+4) Cosa indica un punteggio GCS di 8 o inferiore?
+a. Una grave compromissione, con rischio di non proteggere le vie aeree
+b. Una lieve alterazione dello stato di coscienza
+c. Un livello normale di coscienza
+d. Una condizione moderata, che non richiede un monitoraggio stretto
+
+4) Un paziente non apre gli occhi, emette suoni incomprensibili ed estende gli arti al dolore. Quale punteggio GCS ha?
+a. 5
+b. 7
+c. 8
+d. 4
+
+4/2) Quale condizione cardiaca aumenta il rischio di ictus ischemico?
+a. La fibrillazione atriale
+b. La bradicardia sinusale fisiologica dell'atleta
+c. La tachicardia sinusale da febbre
+d. L'angina stabile da sforzo
+
+4) Come si valuta la parola nella scala di Cincinnati?
+a. Si chiede di ripetere una frase semplice, osservando parole confuse, impastate o inappropriate
+b. Si chiede di contare fino a venti ad alta voce
+c. Si chiede di leggere un testo scritto
+d. Si chiede di cantare una canzone nota
+
+4) Quando la scala di Cincinnati è considerata positiva?
+a. Se anche uno solo dei tre segni è alterato
+b. Solo se sono alterati tutti e tre i segni
+c. Solo se sono alterati almeno due segni
+d. Solo se il paziente non riesce a parlare
+
+4) Quale quadro suggerisce un ictus emorragico?
+a. Cefalea improvvisa e violenta, vomito, rapido calo dello stato di coscienza
+b. Deficit lieve che regredisce in pochi minuti
+c. Formicolii alle mani con respiro rapido
+d. Febbre alta con rigidità nucale
+
+4) Perché a un paziente con sospetto ictus non si dà da bere?
+a. Per il rischio di disfagia e di aspirazione nelle vie aeree
+b. Perché i liquidi peggiorano l'ipertensione
+c. Perché l'acqua aumenta il sanguinamento cerebrale
+d. Perché i liquidi alterano la glicemia
+
+4) Quale caratteristica ha un TIA?
+a. Deficit neurologico transitorio da ischemia, con regressione completa dei sintomi, in genere in minuti od ore
+b. Deficit neurologico che persiste per giorni
+c. Una crisi epilettica con perdita di coscienza
+d. Un'emorragia cerebrale di piccole dimensioni
+
+4) Cos'è l'aura in un paziente epilettico?
+a. Una sensazione particolare (odore strano, déjà vu, nausea) che può precedere la crisi
+b. La fase di sonnolenza dopo la crisi
+c. La fase di rigidità del corpo durante la crisi
+d. Un movimento ripetitivo di un arto durante la crisi
+
+4) Quale situazione richiede comunque il trasporto dopo una crisi epilettica?
+a. Prima crisi in assoluto, crisi che dura oltre 5 minuti o crisi ripetute, gravidanza
+b. Crisi breve in un epilettico noto, con pieno recupero in pochi minuti
+c. Crisi con perdita di urine e pieno recupero
+d. Crisi con sonnolenza lieve nei primi minuti dopo l'episodio
+
+4) Quale gruppo di azioni è appropriato in uno stato di male epilettico?
+a. Allertare subito la Centrale, proteggere dalle lesioni, assicurare le vie aeree, ossigeno secondo indicazioni, monitorare e preparare il supporto avanzato
+b. Trattenere il paziente e fargli assumere un farmaco per bocca
+c. Attendere la fine spontanea della crisi prima di chiamare
+d. Metterlo seduto e fargli bere acqua zuccherata
+
+4/16) Come si gestisce una crisi di assenza?
+a. Non serve un trattamento d'emergenza: si garantisce la sicurezza, si annota la durata e si informano genitori o Centrale
+b. Con rianimazione cardiopolmonare, perché c'è perdita di coscienza
+c. Con posizione laterale di sicurezza e ossigeno ad alti flussi
+d. Con contenzione fisica per evitare cadute
+
+4/17) Un paziente con demenza rifiuta di salire in ambulanza. Cosa è più appropriato?
+a. Rassicurarlo, spiegare in modo semplice, coinvolgere il caregiver ed evitare forzature, informando la Centrale
+b. Costringerlo a salire con l'aiuto di più persone
+c. Discutere con lui per convincerlo con argomenti logici
+d. Lasciarlo a casa senza alcun intervento
+
+4/17) Quale informazione è particolarmente utile chiedere al caregiver di un paziente con demenza?
+a. Lo stato abituale del paziente, cosa è cambiato, le terapie assunte e le abitudini
+b. Solo il nome e la data di nascita
+c. Solo la diagnosi precisa di demenza
+d. Il livello di istruzione del paziente
+
