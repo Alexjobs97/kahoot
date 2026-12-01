@@ -4,6 +4,342 @@ b. La presenza a bordo di un medico, oltre ai volontari soccorritori
 c. L'impiego esclusivo per il trasporto di pazienti già stabilizzati
 d. L'assenza dei volontari soccorritori, sostituiti da personale dipendente
 
+3) Qual è la concentrazione massima di ossigeno indicata dal manuale per gli occhialini nasali?
+a. 36%
+b. 50%
+c. 60%
+d. 80%
+
+3) Qual è il flusso massimo indicato per gli occhialini nasali?
+a. 4 L/min
+b. 6 L/min
+c. 8 L/min
+d. 10 L/min
+
+3) Quale flusso di ossigeno è indicato per la maschera semplice?
+a. 6–8 L/min
+b. 2–4 L/min
+c. 10–12 L/min
+d. 12–15 L/min
+
+3) Qual è la concentrazione di ossigeno indicata per la maschera semplice?
+a. 35–60%
+b. 24–28%
+c. 60–80%
+d. 80–100%
+
+3) Quale flusso è indicato per la maschera con reservoir per ottenere concentrazioni prossime al 100%?
+a. Oltre 12 L/min
+b. 4–6 L/min
+c. 6–8 L/min
+d. 8–10 L/min
+
+3) Quale gas si lega all'emoglobina formando carbossiemoglobina?
+a. Monossido di carbonio
+b. Anidride carbonica
+c. Azoto
+d. Ammoniaca
+
+3/7) Perché la pulsossimetria può fornire valori falsamente rassicuranti nell'intossicazione da monossido di carbonio?
+a. Non distingue la carbossiemoglobina dall'ossiemoglobina
+b. Misura direttamente la pressione parziale di ossigeno
+c. Rileva soltanto l'emoglobina libera nel plasma
+d. Sottostima sempre la frequenza cardiaca
+
+3) Quale termine indica l'emissione di sangue proveniente dalle vie respiratorie con la tosse?
+a. Emottisi
+b. Ematemesi
+c. Melena
+d. Rettorragia
+
+9) Quale termine indica l'emissione di sangue con il vomito, proveniente dal tratto digestivo superiore?
+a. Ematemesi
+b. Emottisi
+c. Melena
+d. Enterorragia
+
+9) Come si definiscono le feci nere, picee, dovute alla presenza di sangue digerito?
+a. Melena
+b. Rettorragia
+c. Ematemesi
+d. Emottisi
+
+9) In quale tratto dell'apparato digerente viene assorbita la maggior parte dell'acqua contenuta nel materiale enterico?
+a. Intestino crasso
+b. Duodeno
+c. Digiuno
+d. Esofago
+
+9) Quale struttura collega la faringe allo stomaco?
+a. Esofago
+b. Piloro
+c. Duodeno
+d. Cardias
+
+2) Quale valore di frequenza cardiaca è considerato normale nell'adulto ?
+a. 60–100/min
+b. 40–80/min
+c. 50–90/min
+d. 70–120/min
+
+3) Quale intervallo di SpO₂ è indicato come valore normale?
+a. 95–100%
+b. 90–95%
+c. 85–90%
+d. 98–100%
+
+3) A quale valore di SpO₂ si associa una moderata ipossia?
+a. Inferiore al 90%
+b. Inferiore al 95%
+c. Inferiore all'85%
+d. Inferiore all'80%
+
+17) Qual è la sigla dello schema di valutazione primaria del paziente?
+a. ABCDE
+b. SAMPLE
+c. OPQRST
+d. AVPU
+
+17/4) Quale lettera della scala AVPU indica la risposta del paziente agli stimoli dolorosi?
+a. P
+b. A
+c. V
+d. U
+
+17) Nello schema SAMPLE, che cosa indica la lettera A?
+a. Allergie
+b. Anamnesi familiare
+c. Attività abituale
+d. Assunzione di alimenti
+
+17) Quale parametro viene valutato con il pulsossimetro?
+a. Saturazione periferica dell'ossigeno
+b. Pressione parziale arteriosa di ossigeno
+c. Concentrazione di anidride carbonica espirata
+d. Pressione arteriosa sistolica
+
+17) Quale valore pressorio corrisponde alla pressione sistolica?
+a. Pressione massima durante la contrazione ventricolare
+b. Pressione minima durante il rilassamento ventricolare
+c. Differenza tra pressione massima e minima
+d. Pressione media nelle arterie polmonari
+
+2) Quale termine indica la percezione soggettiva del battito cardiaco?
+a. Cardiopalmo
+b. Bradicardia
+c. Extrasistolia
+d. Ipotensione
+
+2) Quale tipo di shock è causato da una riduzione del sangue circolante?
+a. Ipovolemico
+b. Cardiogeno
+c. Settico
+d. Neurogeno
+
+15) Quale termine indica la presenza di microrganismi nel sangue con possibile risposta sistemica dell'organismo?
+a. Batteriemia
+b. Colonizzazione
+c. Contaminazione
+d. Incubazione
+
+15) Quale modalità di trasmissione avviene tramite goccioline respiratorie di maggiori dimensioni?
+a. Droplet
+b. Aerea
+c. Ematica
+d. Fecale-orale
+
+15) Quale dispositivo di protezione è indicato per proteggere le mucose oculari dagli schizzi?
+a. Occhiali protettivi o visiera
+b. Mascherina chirurgica
+c. Guanti monouso
+d. Camice impermeabile
+
+12) Qual è la frequenza raccomandata delle compressioni toraciche nell'adulto durante la RCP?
+a. 100–120/min
+b. 80–100/min
+c. 120–140/min
+d. 60–80/min
+
+12) Qual è la profondità raccomandata delle compressioni toraciche nell'adulto?
+a. 5–6 cm
+b. 3–4 cm
+c. 4–5 cm
+d. 6–7 cm
+
+12) Per quanto tempo va valutata al massimo la presenza di respiro durante la sequenza BLSD descritta?
+a. 10 secondi
+b. 5 secondi
+c. 15 secondi
+d. 20 secondi
+
+12) Qual è la durata indicata per ciascuna insufflazione durante la RCP?
+a. Circa 1 secondo
+b. Circa 2 secondi
+c. Circa 3 secondi
+d. Meno di mezzo secondo
+
+12) Quale presidio è indicato per mantenere pervie le vie aeree nel paziente incosciente privo di riflesso faringeo?
+a. Cannula orofaringea di Guedel
+b. Cannula nasofaringea
+c. Maschera di Venturi
+d. Aspiratore rigido
+
+12/3) Come si sceglie la misura della cannula di Guedel?
+a. Distanza tra l'angolo della bocca e il lobo dell'orecchio
+b. Distanza tra la punta del naso e il mento
+c. Larghezza della mandibola
+d. Distanza tra il mento e la cartilagine tiroidea
+
+12) Nell'ostruzione grave delle vie aeree dell'adulto cosciente, quale sequenza di manovre è indicata ?
+a. Fino a 5 colpi dorsali, poi fino a 5 compressioni addominali
+b. 5 compressioni addominali, poi 5 colpi dorsali
+c. 10 colpi dorsali, poi 10 compressioni toraciche
+d. Compressioni toraciche continue senza colpi dorsali
+
+16/12) Quale sequenza è indicata per la disostruzione del lattante cosciente?
+a. 5 colpi dorsali alternati a 5 compressioni toraciche
+b. 5 compressioni addominali alternate a 5 colpi dorsali
+c. 5 ventilazioni alternate a 5 compressioni toraciche
+d. Compressioni toraciche continue fino all'espulsione
+
+16/12) Qual è il rapporto compressioni-ventilazioni indicato per il PBLS del bambino?
+a. 15:2
+b. 30:2
+c. 5:1
+d. 3:1
+
+1) Quale tipo di emorragia presenta tipicamente sangue rosso vivo che fuoriesce a fiotti sincroni con il polso?
+a. Arteriosa
+b. Venosa
+c. Capillare
+d. Parenchimale
+
+1) Quale tipo di emorragia presenta tipicamente sangue rosso scuro con fuoriuscita lenta e continua?
+a. Venosa
+b. Arteriosa
+c. Capillare
+d. Mista
+
+1) Qual è il primo intervento per il controllo di un'emorragia esterna?
+a. Compressione diretta sul punto di sanguinamento
+b. Fasciatura compressiva senza pressione iniziale
+c. Sollevamento sistematico dell'arto
+d. Compressione arteriosa a distanza
+
+1) Dopo la compressione diretta, quale intervento è indicato per mantenere l'emostasi durante il trasporto?
+a. Fasciatura compressiva
+b. Rimozione delle garze imbevute
+c. Applicazione di ghiaccio direttamente sulla ferita
+d. Mobilizzazione ripetuta dell'arto
+
+1) Dove si posiziona il tourniquet rispetto alla ferita emorragica?
+a. A monte della ferita, verso la radice dell'arto
+b. A valle della ferita, verso la mano o il piede
+c. Direttamente sopra la ferita
+d. A livello dell'articolazione più vicina
+
+1) Quale informazione deve essere annotata dopo il posizionamento di un tourniquet?
+a. Ora di applicazione
+b. Numero di garze utilizzate
+c. Temperatura cutanea iniziale
+d. Ora dell'ultima medicazione
+
+1) In presenza di un corpo estraneo conficcato in una ferita, quale manovra è controindicata?
+a. Compressione diretta sul corpo estraneo
+b. Stabilizzazione del corpo estraneo
+c. Protezione della ferita con medicazione
+d. Controllo dei parametri vitali
+
+1) Quale grado di ustione interessa epidermide e derma ed è caratterizzato da flittene?
+a. Secondo grado
+b. Primo grado
+c. Terzo grado
+d. Quarto grado
+
+1) Quale grado di ustione interessa tutto lo spessore della cute?
+a. Terzo grado
+b. Primo grado
+c. Secondo grado
+d. Superficiale
+
+1) Nella regola del nove dell'adulto, quale percentuale è attribuita a ciascun arto superiore?
+a. 9%
+b. 18%
+c. 14%
+d. 1%
+
+1) Nella regola del nove dell'adulto, quale percentuale è attribuita a ciascun arto inferiore?
+a. 18%
+b. 9%
+c. 14%
+d. 27%
+
+1) Nella regola del nove del bambino, quale percentuale è attribuita al capo?
+a. 18%
+b. 9%
+c. 14%
+d. 1%
+
+1) Quale termine indica la fuoriuscita di un organo o di una parte di esso attraverso una ferita verso l'esterno ?
+a. Eviscerazione
+b. Eventrazione
+c. Erniazione
+d. Ematoma
+
+4) Quale termine indica la perdita transitoria di coscienza dovuta a una temporanea riduzione della perfusione cerebrale?
+a. Sincope
+b. Crisi epilettica
+c. Ictus
+d. TIA
+
+4) Quale termine indica un deficit neurologico focale transitorio senza infarto cerebrale acuto?
+a. Attacco ischemico transitorio
+b. Emorragia subaracnoidea
+c. Crisi convulsiva
+d. Encefalopatia
+
+8) Quale ormone riduce la glicemia favorendo l'ingresso del glucosio nelle cellule?
+a. Insulina
+b. Glucagone
+c. Adrenalina
+d. Cortisolo
+
+8) Quale ormone aumenta la glicemia stimolando la mobilizzazione delle riserve epatiche?
+a. Glucagone
+b. Insulina
+c. Melatonina
+d. Calcitonina
+
+10) Quale accesso vascolare viene comunemente utilizzato per l'emodialisi?
+a. Fistola arterovenosa
+b. Catetere vescicale
+c. Catetere venoso periferico
+d. Sonda nasogastrica
+
+14) Come si definisce la rottura delle membrane amniotiche prima dell'inizio del travaglio?
+a. Rottura prematura delle membrane
+b. Distacco intempestivo della placenta
+c. Prolasso del funicolo
+d. Inversione uterina
+
+14) Quale struttura collega il feto alla placenta?
+a. Cordone ombelicale
+b. Amnios
+c. Collo uterino
+d. Decidua basale
+
+17) Quale strumento indica i litri di ossigeno erogati al minuto?
+a. Flussometro
+b. Manometro
+c. Pulsossimetro
+d. Riduttore
+
+17) Quale sigla identifica la sequenza di raccolta anamnestica su segni e sintomi, allergie, farmaci, patologie, ultimo pasto ed eventi?
+a. SAMPLE
+b. AVPU
+c. OPQRST
+d. ABCDE
+
 17) Un volontario fuori servizio assiste a un malore improvviso in strada. Quale comportamento è coerente con l'art. 593 del codice penale?
 a. Prestare l'assistenza che è in grado di dare e/o avvisare immediatamente il 118
 b. Intervenire solo se indossa la divisa, per non rispondere di esercizio abusivo
