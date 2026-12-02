@@ -26,7 +26,7 @@ Alternativa senza workflow: carica solo il contenuto della cartella `public` nel
 ## Come si usa
 
 1. Apri il pannello istruttore. Di base usa l'**Archivio del sito** (`quiz.txt`); con **Carica un file mio** puoi usarne un altro (o incollare il testo).
-2. Scegli **quante domande** fare, quali **categorie** includere o escludere e le impostazioni (vedi sotto). Premi **Crea la stanza**.
+2. Scegli **quante domande** fare, quali **categorie** includere o escludere e le impostazioni (vedi sotto). Con **Prova il quiz** puoi prima simulare localmente tutte le domande e le impostazioni, senza partecipanti; la prova non aggiorna la memoria delle domande già uscite. Quando sei pronto, premi **Crea la stanza**.
 3. Mostra il QR code sul proiettore, oppure **Invia su WhatsApp** / **Copia il link**. Gli studenti scrivono il nome e sono dentro.
 4. **Avvia il quiz**. Per ogni domanda vedi chi ha risposto in tempo reale; puoi **bloccare le risposte** quando vuoi, poi **Domanda successiva**.
 5. Alla fine: podio, classifica, percentuale di risposte giuste per domanda e risultati in Excel (CSV).
@@ -68,6 +68,7 @@ Il numero prima della parentesi è la **categoria**; con più categorie si separ
   - Una categoria esclusa elimina **tutte** le domande che la contengono, anche se hanno altre categorie scelte (scelgo 1, 3, 15 e escludo la 14: `7/14/15` non esce).
   - Se non scegli nulla valgono tutte; se escludi soltanto, valgono tutte tranne le escluse.
 - **Errore:** se chiedi più domande di quelle disponibili con i filtri, compare il messaggio (es. «Hai chiesto 20 domande, ma con questi filtri ce ne sono solo 6») e il pulsante resta bloccato.
+- **Prova il quiz:** avvia una simulazione privata nel browser dell’istruttore, con le stesse domande selezionate, timer e punteggio. Le risposte sono cliccabili sullo schermo dell’istruttore. Non crea una stanza di rete e non aggiorna la memoria delle domande uscite.
 - **Rotazione** (attiva di base): ogni domanda ricorda quante volte è uscita; si estraggono prima quelle uscite meno volte e, a parità, a caso. Così, di quiz in quiz, escono tutte prima che qualcuna si ripeta (100 domande, quiz da 20: in 5 quiz le vedi tutte una volta), e le domande nuove aggiunte al file vengono usate subito. La memoria sta nel browser dell'istruttore (non occupa nulla altrove) e si azzera con il pulsante dedicato; puoi anche spegnere la rotazione per un sorteggio puro.
 
 ## Impostazioni

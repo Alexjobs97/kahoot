@@ -37,6 +37,14 @@
   let recvAt = 0;
   let view = 'loading';
 
+  // La prova usa un motore e socket fittizi, interamente locali al browser.
+  // Non passa da QuizConn e non salva mai pendingUsage/quiz.usage.v1.
+  const PREVIEW_CODE = 'PROVA';
+  let previewActive = false;
+  let previewEngine = null;
+  let previewHostSocket = null;
+  let previewPlayerSocket = null;
+
   /* ───────── viste ───────── */
   function show(name) {
     view = name;
@@ -44,8 +52,9 @@
     $$('[data-hview]').forEach((el) => { el.hidden = el.dataset.hview !== name; });
     const inRoom = name !== 'loading' && name !== 'setup';
     $('#topbar').hidden = !inRoom;
-    $('#topLb').hidden = !(name === 'play');
+    $('#topLb').hidden = !(name === 'play') || previewActive;
     $('#topEnd').hidden = !(name === 'play');
+    if (name === 'play') $('#topEnd').textContent = previewActive ? 'Esci dalla prova' : 'Termina quiz';
   }
 
   /* ───────── connessione ───────── */
@@ -163,7 +172,11 @@
   setupSettings.set(saved);
 
   const dialogSettings = mountSettings($('#dialogSettings'), (s) => {
-    conn.send({ t: 'settings', settings: s });
+    if (previewActive && previewEngine && previewHostSocket) {
+      previewEngine.handle(previewHostSocket, { t: 'settings', settings: s });
+    } else {
+      conn.send({ t: 'settings', settings: s });
+    }
     store.set(SAVED_SETTINGS, JSON.stringify(s));
   });
 
@@ -388,7 +401,7 @@
     const s = selectionState();
     $('#selPanel').hidden = !s;
     $('#titlePanel').hidden = !s;
-    if (!s) { $('#createBtn').disabled = true; return; }
+    if (!s) { $('#createBtn').disabled = true; $('#tryBtn').disabled = true; return; }
 
     if (sel.count == null) { sel.count = Math.min(20, s.p.questions.length); saveSel(); }
     const inp = $('#countInput');
@@ -417,6 +430,7 @@
         'Così in pochi quiz escono tutte. Mai uscite, con questi filtri: ' + never + ' su ' + s.avail.length + '.'
       : 'Estrazione completamente casuale, senza memoria di quelle già uscite.';
     $('#createBtn').disabled = !!s.err;
+    $('#tryBtn').disabled = !!s.err;
   }
 
   $('#countInput').addEventListener('input', (e) => {
@@ -458,6 +472,94 @@
     if (!sent) { pendingUsage = null; showSetupErr('Non sono collegato. Riprova tra un attimo.'); renderSetup(); }
   });
 
+  // Socket minimale compatibile con QuizEngine: non apre reti e non persiste nulla.
+  function makePreviewSocket(onMessage) {
+    return {
+      readyState: 1,
+      ctx: null,
+      send(raw) {
+        let msg;
+        try { msg = JSON.parse(raw); } catch (e) { return; }
+        if (onMessage) onMessage(msg);
+      },
+      close() { this.readyState = 3; },
+    };
+  }
+
+  function exitPreview() {
+    if (!previewActive) return;
+    const engine = previewEngine;
+    // Disattiva prima i callback: destroyRoom invia room_gone ai socket locali.
+    previewActive = false;
+    if (engine) {
+      const room = engine.rooms.get(PREVIEW_CODE);
+      if (room) engine.destroyRoom(room);
+    }
+    previewEngine = null;
+    previewHostSocket = null;
+    previewPlayerSocket = null;
+    S = null;
+    info = null;
+    recvAt = 0;
+    $('#view-play').removeAttribute('data-phase');
+    show('setup');
+    renderSetup();
+  }
+
+  function answerPreview(choice) {
+    if (!previewActive || !previewEngine || !previewPlayerSocket || !S || S.phase !== 'question') return;
+    previewEngine.handle(previewPlayerSocket, { t: 'answer', choice });
+  }
+
+  function startPreview() {
+    const s = selectionState();
+    if (!s) return;
+    if (s.err) { renderSetup(); return; }
+    showSetupErr('');
+
+    // Stessa selezione e stessa rotazione della partita reale, ma senza bumpUsage.
+    const res = P.pickQuestions(s.avail, sel.count, usage, { rotate: sel.rotate });
+    if (res.error) { showSetupErr(res.error); return; }
+    if (!window.QuizEngine) { showSetupErr('Il motore di gioco non è disponibile. Ricarica la pagina e riprova.'); return; }
+
+    try {
+      previewActive = true;
+      S = null;
+      info = null;
+      previewEngine = window.QuizEngine.create();
+      previewHostSocket = makePreviewSocket((m) => {
+        if (m.t === 'host_state') {
+          S = m;
+          recvAt = Date.now();
+          render();
+        }
+      });
+      previewPlayerSocket = makePreviewSocket(null);
+
+      const questions = res.questions.map((q) => ({ text: q.text, options: q.options, cats: q.cats }));
+      const room = previewEngine.createRoom(previewHostSocket, {
+        questions,
+        title: $('#quizTitle').value,
+        settings: setupSettings.get(),
+      }, { code: PREVIEW_CODE, joinUrl: '', qr: '' });
+      if (!room) throw new Error('Non riesco a preparare le domande selezionate.');
+
+      // Un solo partecipante simulato consente di usare il motore originale,
+      // inclusi timer, correzione e punteggio, senza creare una stanza di rete.
+      previewEngine.handle(previewPlayerSocket, { t: 'join', code: PREVIEW_CODE, name: 'Istruttore' });
+      previewEngine.handle(previewHostSocket, { t: 'start' });
+      if (!S || S.phase !== 'question') throw new Error('La simulazione non è partita.');
+    } catch (e) {
+      const message = e && e.message ? e.message : 'errore sconosciuto';
+      if (previewActive) exitPreview();
+      showSetupErr('Non riesco ad avviare la prova: ' + message);
+    }
+  }
+
+  $('#tryBtn').addEventListener('click', startPreview);
+
+
+
   /* ───────── disegno ───────── */
   let wake = null;
   async function keepAwake() {
@@ -473,7 +575,8 @@
   function render() {
     if (!S) return;
     keepAwake();
-    $('#topCode').textContent = S.code;
+    $('#topCode').textContent = previewActive ? 'PROVA' : S.code;
+    $('#topCode').title = previewActive ? 'Modalità di prova locale' : 'Codice della stanza';
     $('#topTitle').textContent = S.title;
     switch (S.phase) {
       case 'lobby': show('lobby'); renderLobby(); break;
@@ -541,6 +644,9 @@
     $('#view-play').dataset.phase = S.phase;
     $('#qHead').textContent = 'Domanda ' + S.qNum + ' di ' + S.qTotal;
     $('#qText').textContent = S.question.text;
+    $('#answerPanel').hidden = previewActive;
+    $('#previewHint').hidden = !previewActive || S.phase !== 'question';
+    $('#lockBtn').hidden = previewActive;
     drawBlocks();
     if (S.phase === 'question') {
       $('#lockBtn').disabled = false;
@@ -557,9 +663,17 @@
     const reveal = S.phase === 'reveal';
     const total = reveal ? Math.max(1, S.counts.reduce((a, b) => a + b, 0)) : 1;
     S.question.options.forEach((txt, i) => {
+      const choosing = previewActive && !reveal;
       const cls = ['block', 'tile-' + i];
+      if (choosing) cls.push('choice');
       if (reveal) cls.push(i === S.correctPos ? 'right' : 'wrong');
-      const el = h('div', { class: cls.join(' ') },
+      const attrs = { class: cls.join(' ') };
+      if (choosing) Object.assign(attrs, {
+        type: 'button',
+        'aria-label': 'Risposta ' + LETTERS[i] + ': ' + txt,
+        onclick: () => answerPreview(i),
+      });
+      const el = h(choosing ? 'button' : 'div', attrs,
         h('span', { class: 'letter' }, LETTERS[i]),
         h('span', { class: 'btext' }, txt));
       if (reveal) {
@@ -592,6 +706,7 @@
   function renderReveal() {
     const L = LETTERS[S.correctPos];
     $('#correctLine').textContent = 'La risposta giusta è la ' + L + ': ' + S.question.options[S.correctPos];
+    $('#scoreHeading').textContent = previewActive ? 'Risultato della prova' : 'Classifica provvisoria';
     const list = $('#topList');
     list.replaceChildren();
     S.leaderboard.slice(0, 5).forEach((p) => {
@@ -602,12 +717,15 @@
         h('span', { class: 'pt' }, String(p.score))));
     });
     if (!S.leaderboard.length) list.append(h('li', null, 'Nessun partecipante'));
-    $('#fullLbBtn').hidden = S.leaderboard.length <= 5;
-    $('#nextBtn').textContent = S.qNum >= S.qTotal ? 'Vedi la classifica finale' : 'Domanda successiva';
+    $('#fullLbBtn').hidden = previewActive || S.leaderboard.length <= 5;
+    $('#nextBtn').textContent = S.qNum >= S.qTotal ? (previewActive ? 'Termina la prova' : 'Vedi la classifica finale') : 'Domanda successiva';
   }
 
   $('#lockBtn').addEventListener('click', () => { $('#lockBtn').disabled = true; conn.send({ t: 'lock' }); });
-  $('#nextBtn').addEventListener('click', () => conn.send({ t: 'next' }));
+  $('#nextBtn').addEventListener('click', () => {
+    if (previewActive && previewEngine && previewHostSocket) previewEngine.handle(previewHostSocket, { t: 'next' });
+    else conn.send({ t: 'next' });
+  });
 
   function tick() {
     if (!S || S.phase !== 'question' || S.remainingMs == null) {
@@ -648,11 +766,16 @@
   $('#lbClose').addEventListener('click', () => $('#lbDialog').close());
 
   $('#topEnd').addEventListener('click', () => {
+    if (previewActive) { exitPreview(); return; }
     if (confirm('Vuoi terminare il quiz adesso? Verrà mostrata la classifica finale.')) conn.send({ t: 'end' });
   });
 
   /* ───────── finale ───────── */
   function renderFinal() {
+    $('section[data-hview="final"] h1').textContent = previewActive ? 'Prova completata' : 'Quiz finito';
+    $('#csvBtn').hidden = previewActive;
+    $('#restartBtn').hidden = previewActive;
+    $('#closeBtn').textContent = previewActive ? 'Torna alla preparazione' : 'Chiudi la stanza e ricomincia';
     const lb = S.leaderboard;
     const pod = $('#podium');
     pod.replaceChildren();
@@ -709,6 +832,7 @@
     if (confirm('Azzero i punti e riparto dalla prima domanda con gli stessi studenti?')) conn.send({ t: 'restart' });
   });
   $('#closeBtn').addEventListener('click', () => {
+    if (previewActive) { exitPreview(); return; }
     if (confirm('Chiudere la stanza? Gli studenti verranno scollegati.')) {
       closingRoom = true;
       conn.send({ t: 'close' });
@@ -716,7 +840,7 @@
   });
 
   window.addEventListener('beforeunload', (e) => {
-    if (S && (S.phase === 'question' || S.phase === 'reveal')) { e.preventDefault(); e.returnValue = ''; }
+    if (!previewActive && S && (S.phase === 'question' || S.phase === 'reveal')) { e.preventDefault(); e.returnValue = ''; }
   });
 
   /* ───────── avvio ───────── */
