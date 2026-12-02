@@ -108,7 +108,10 @@
         <h2>Impostazioni</h2>
         <div id="setupSettings"></div>
         <p class="err" id="setupErr" role="alert" hidden></p>
-        <button class="btn btn-primary btn-lg btn-block" id="createBtn" type="button" disabled>Crea la stanza</button>
+        <div class="setup-actions">
+          <button class="btn btn-primary btn-lg btn-block" id="createBtn" type="button" disabled>Crea la stanza</button>
+          <button class="btn btn-lg btn-block" id="tryBtn" type="button" disabled>Prova il quiz</button>
+        </div>
       </div>
     </div>
   </section>
@@ -161,12 +164,16 @@
         <p class="correct-line only-reveal" id="correctLine"></p>
       </div>
       <aside class="side">
-        <div class="panel only-question">
+        <div class="panel only-question" id="answerPanel">
           <h2>Hanno risposto <span id="ansNum"></span></h2>
           <div class="chips" id="tracker"></div>
         </div>
+        <div class="panel" id="previewHint" hidden>
+          <h2>Modalità di prova</h2>
+          <p class="muted">Seleziona una risposta per vedere la correzione. La prova è privata e non modifica la memoria delle domande già uscite.</p>
+        </div>
         <div class="panel only-reveal">
-          <h2>Classifica provvisoria</h2>
+          <h2 id="scoreHeading">Classifica provvisoria</h2>
           <ol class="toplist" id="topList"></ol>
           <button class="btn btn-quiet btn-block" id="fullLbBtn" type="button">Vedi tutti</button>
         </div>
