@@ -649,31 +649,16 @@
     return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
   }
 
-  async function checkGoogleFormsAvailability() {
+  function checkGoogleFormsAvailability() {
     const button = $('#createGoogleFormBtn');
     const hint = $('#googleFormHint');
-    if (window.QUIZ_TRANSPORT !== 'ws') {
-      button.hidden = true;
-      hint.hidden = true;
-      return;
-    }
-
+    // Forms creation runs directly from GitHub Pages; no local server required.
+    googleFormsConfigured = true;
     button.hidden = false;
-    button.disabled = true;
-    try {
-      const endpoint = new URL('./api/google-form/status', window.location.href);
-      const response = await fetch(endpoint.toString(), { cache: 'no-store' });
-      const status = await response.json();
-      googleFormsConfigured = !!(response.ok && status.configured);
-      hint.hidden = googleFormsConfigured;
-      hint.textContent = googleFormsConfigured
-        ? ''
-        : 'Per attivare Google Forms, configura una volta il collegamento nel Mac seguendo il README.';
-    } catch (e) {
-      googleFormsConfigured = false;
-      hint.hidden = false;
-      hint.textContent = 'Non riesco a verificare la configurazione Google Forms. Controlla che il server Node sia aggiornato.';
-    }
+    hint.hidden = false;
+    hint.textContent = localStorage.getItem('quiz.googleFormsWebAppUrl')
+      ? 'Crea un modulo nel tuo Google Drive: non servono Node o Cloudflare.'
+      : 'Al primo utilizzo ti verrà chiesto l’indirizzo della Web App Google Apps Script.';
     renderSetup();
   }
 
