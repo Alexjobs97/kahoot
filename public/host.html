@@ -112,6 +112,8 @@
           <button class="btn btn-primary btn-lg btn-block" id="createBtn" type="button" disabled>Crea la stanza</button>
           <button class="btn btn-lg btn-block" id="tryBtn" type="button" disabled>Prova il quiz</button>
           <button class="btn btn-lg btn-block" id="downloadDocxBtn" type="button" disabled>Scarica DOCX</button>
+          <button class="btn btn-lg btn-block" id="createGoogleFormBtn" type="button" disabled hidden>Crea Google Form</button>
+          <p class="hint" id="googleFormHint" hidden></p>
         </div>
       </div>
     </div>
@@ -217,6 +219,23 @@
   <div class="dlg-head"><h2>Impostazioni</h2><button class="btn btn-primary" id="settingsClose" type="button">Fatto</button></div>
   <div id="dialogSettings"></div>
   <p class="hint">Le modifiche valgono dalla prossima domanda.</p>
+</dialog>
+
+<dialog id="googleFormDialog">
+  <div class="dlg-head">
+    <h2>Google Form creato</h2>
+    <button class="btn" id="googleFormClose" type="button">Chiudi</button>
+  </div>
+  <div class="google-form-result">
+    <img id="googleFormQr" alt="QR code per aprire il Google Form" width="260" height="260">
+    <p class="muted">Scansiona il QR code oppure condividi questo link con gli studenti:</p>
+    <a class="google-form-url" id="googleFormResponderLink" target="_blank" rel="noopener"></a>
+    <div class="row-btns">
+      <button class="btn btn-primary" id="googleFormCopyBtn" type="button">Copia link studenti</button>
+      <a class="btn" id="googleFormEditLink" target="_blank" rel="noopener">Apri per modificare</a>
+    </div>
+    <p class="hint">Gli studenti dovranno accedere con un account Google. Dopo l'invio potranno visualizzare subito il punteggio.</p>
+  </div>
 </dialog>
 
 <template id="settingsTpl">

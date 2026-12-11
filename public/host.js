@@ -36,6 +36,7 @@
   let info = null;       // { code, joinUrl, qr }
   let recvAt = 0;
   let view = 'loading';
+  let googleFormsConfigured = false;
 
   // La prova usa un motore e socket fittizi, interamente locali al browser.
   // Non passa da QuizConn e non salva mai pendingUsage/quiz.usage.v1.
@@ -405,6 +406,7 @@
       $('#createBtn').disabled = true;
       $('#tryBtn').disabled = true;
       $('#downloadDocxBtn').disabled = true;
+      $('#createGoogleFormBtn').disabled = true;
       return;
     }
 
@@ -437,6 +439,7 @@
     $('#createBtn').disabled = !!s.err;
     $('#tryBtn').disabled = !!s.err;
     $('#downloadDocxBtn').disabled = !!s.err;
+    $('#createGoogleFormBtn').disabled = !!s.err || !googleFormsConfigured;
   }
 
   $('#countInput').addEventListener('input', (e) => {
@@ -625,6 +628,114 @@
   }
 
   $('#downloadDocxBtn').addEventListener('click', downloadDocx);
+
+
+  function googleFormQrDataUrl(text) {
+    const qr = window.qrcode(0, 'M');
+    qr.addData(text);
+    qr.make();
+    const n = qr.getModuleCount();
+    const quiet = 3;
+    const size = n + quiet * 2;
+    let path = '';
+    for (let r = 0; r < n; r++) {
+      for (let c = 0; c < n; c++) {
+        if (qr.isDark(r, c)) path += 'M' + (c + quiet) + ' ' + (r + quiet) + 'h1v1h-1z';
+      }
+    }
+    const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + size + ' ' + size +
+      '" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="#fff"/>' +
+      '<path d="' + path + '" fill="#14213d"/></svg>';
+    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  }
+
+  async function checkGoogleFormsAvailability() {
+    const button = $('#createGoogleFormBtn');
+    const hint = $('#googleFormHint');
+    if (window.QUIZ_TRANSPORT !== 'ws') {
+      button.hidden = true;
+      hint.hidden = true;
+      return;
+    }
+
+    button.hidden = false;
+    button.disabled = true;
+    try {
+      const endpoint = new URL('./api/google-form/status', window.location.href);
+      const response = await fetch(endpoint.toString(), { cache: 'no-store' });
+      const status = await response.json();
+      googleFormsConfigured = !!(response.ok && status.configured);
+      hint.hidden = googleFormsConfigured;
+      hint.textContent = googleFormsConfigured
+        ? ''
+        : 'Per attivare Google Forms, configura una volta il collegamento nel Mac seguendo il README.';
+    } catch (e) {
+      googleFormsConfigured = false;
+      hint.hidden = false;
+      hint.textContent = 'Non riesco a verificare la configurazione Google Forms. Controlla che il server Node sia aggiornato.';
+    }
+    renderSetup();
+  }
+
+  async function createGoogleForm() {
+    const selection = selectionState();
+    if (!selection) return;
+    if (selection.err) { renderSetup(); return; }
+
+    const button = $('#createGoogleFormBtn');
+    const oldLabel = button.textContent;
+    button.disabled = true;
+    button.textContent = 'Creo il modulo…';
+    showSetupErr('');
+
+    try {
+      // Usa esattamente la selezione corrente, senza incrementare quiz.usage.v1.
+      const picked = P.pickQuestions(selection.avail, sel.count, usage, { rotate: sel.rotate });
+      if (picked.error) throw new Error(picked.error);
+
+      const settings = setupSettings.get();
+      const payload = {
+        questions: picked.questions.map((q) => ({ text: q.text, options: q.options })),
+        settings: { shuffleQuestions: !!settings.shuffleQuestions },
+      };
+      const endpoint = new URL('./api/google-form', window.location.href);
+      const response = await fetch(endpoint.toString(), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok || !data.ok) {
+        throw new Error(data.error || ('Il server ha risposto con stato ' + response.status + '.'));
+      }
+      if (!data.responderUrl || !data.editUrl) throw new Error('Google non ha restituito i link del modulo.');
+
+      $('#googleFormQr').src = googleFormQrDataUrl(data.responderUrl);
+      $('#googleFormResponderLink').href = data.responderUrl;
+      $('#googleFormResponderLink').textContent = data.responderUrl;
+      $('#googleFormEditLink').href = data.editUrl;
+      $('#googleFormCopyBtn').dataset.url = data.responderUrl;
+      $('#googleFormDialog').showModal();
+    } catch (e) {
+      showSetupErr('Non riesco a creare il Google Form: ' + (e && e.message ? e.message : 'errore sconosciuto'));
+    } finally {
+      button.textContent = oldLabel;
+      renderSetup();
+    }
+  }
+
+  $('#createGoogleFormBtn').addEventListener('click', createGoogleForm);
+  $('#googleFormClose').addEventListener('click', () => $('#googleFormDialog').close());
+  $('#googleFormCopyBtn').addEventListener('click', () => {
+    const url = $('#googleFormCopyBtn').dataset.url;
+    if (!url) return;
+    copyText(url).then(() => {
+      const button = $('#googleFormCopyBtn');
+      button.textContent = 'Link copiato';
+      setTimeout(() => { button.textContent = 'Copia link studenti'; }, 2000);
+    });
+  });
+
 
 
 
@@ -916,5 +1027,6 @@
   show(loadSaved() ? 'loading' : 'setup');
   setSrc(sel.src, true);
   loadArchive();
+  checkGoogleFormsAvailability();
   setTimeout(() => { if (view === 'loading') show('setup'); }, 20000);
 })();

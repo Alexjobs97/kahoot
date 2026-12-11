@@ -1,0 +1,4 @@
+{
+  "webAppUrl": "https://script.google.com/macros/s/INCOLLA_ID_DEPLOYMENT/exec",
+  "sharedSecret": "INCOLLA_LA_STESSA_CHIAVE_CASUALE_DEL_CODICE_APPS_SCRIPT"
+}

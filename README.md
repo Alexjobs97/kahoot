@@ -70,6 +70,7 @@ Il numero prima della parentesi è la **categoria**; con più categorie si separ
 - **Errore:** se chiedi più domande di quelle disponibili con i filtri, compare il messaggio (es. «Hai chiesto 20 domande, ma con questi filtri ce ne sono solo 6») e il pulsante resta bloccato.
 - **Prova il quiz:** avvia una simulazione privata nel browser dell’istruttore, con le stesse domande selezionate, timer e punteggio. Le risposte sono cliccabili sullo schermo dell’istruttore. Non crea una stanza di rete e non aggiorna la memoria delle domande uscite.
 - **Scarica DOCX:** genera un documento Word «Test di prova» con le domande selezionate; l'ordine delle domande segue l'impostazione dedicata, mentre le opzioni di risposta vengono sempre mescolate. L'esportazione non aggiorna la memoria delle domande uscite.
+- **Crea Google Form** (solo server Node in locale): genera un quiz nel tuo Google Drive con la quantità e le categorie selezionate. Gli studenti devono accedere con un account Google; il modulo raccoglie l'email verificata e richiede nome e cognome. Le opzioni di risposta vengono mescolate per ogni partecipante e la risposta corretta resta associata al testo dell'opzione. Ogni domanda vale 1 punto; Google Forms rilascia il punteggio immediatamente dopo l'invio per impostazione predefinita. Il timer e il bonus velocità non si applicano ai moduli Google. La creazione non aggiorna la memoria delle domande già uscite.
 - **Rotazione** (attiva di base): ogni domanda ricorda quante volte è uscita; si estraggono prima quelle uscite meno volte e, a parità, a caso. Così, di quiz in quiz, escono tutte prima che qualcuna si ripeta (100 domande, quiz da 20: in 5 quiz le vedi tutte una volta), e le domande nuove aggiunte al file vengono usate subito. La memoria sta nel browser dell'istruttore (non occupa nulla altrove) e si azzera con il pulsante dedicato; puoi anche spegnere la rotazione per un sorteggio puro.
 
 ## Impostazioni
@@ -107,6 +108,44 @@ PUBLIC_URL=https://....trycloudflare.com npm start
 ```
 
 Oppure carica la cartella su un hosting con WebSocket (Render, Railway, Fly.io…): comando di avvio `npm start`, porta da `PORT`.
+
+## Creare Google Forms dal Mac (facoltativo, gratuito)
+
+La funzione **Crea Google Form** è disponibile soltanto quando il sito viene avviato dal server Node. Per creare i moduli dal Mac basta aprire `http://localhost:3000/host`: **non serve Cloudflare Tunnel**. Il Mac contatta Google in uscita e i moduli vengono salvati nel tuo Drive.
+
+### 1. Crea il ponte Google Apps Script
+
+1. Apri [script.google.com](https://script.google.com) con l'account Google nel cui Drive vuoi salvare i moduli e crea un nuovo progetto.
+2. Sostituisci il contenuto di `Code.gs` con `google-apps-script/Code.gs` di questa repository.
+3. Nelle impostazioni del progetto attiva **Mostra il file manifest `appsscript.json`** e sostituisci il manifest con `google-apps-script/appsscript.json`.
+4. In `Code.gs`, sostituisci `REPLACE_WITH_A_RANDOM_SECRET_AT_LEAST_32_CHARACTERS_LONG` con una chiave casuale di almeno 32 caratteri. Puoi generarne una nel Terminale del Mac con `openssl rand -hex 32`. Non pubblicarla e non inviarla agli studenti.
+5. Nel progetto Google Cloud associato ad Apps Script abilita **Google Forms API**. Il codice usa l'API REST con il token OAuth di Apps Script.
+6. Seleziona la funzione `authorizeGoogleForms` nell'editor e premi **Esegui**. Accetta le autorizzazioni richieste. La funzione crea e cestina subito un modulo temporaneo per verificare accesso a Drive e Forms API.
+
+### 2. Pubblica il ponte
+
+1. Premi **Deploy → New deployment** e scegli **Web app**.
+2. Imposta **Execute as: Me** e **Who has access: Anyone**. È necessario perché il Mac deve poter chiamare il ponte; l'endpoint controlla una chiave segreta prima di creare qualsiasi modulo.
+3. Premi **Deploy**, autorizza se richiesto e copia l'URL della Web App, che termina in `/exec`.
+
+### 3. Collega il Mac
+
+1. Nella cartella principale del progetto (la stessa di `server.js`) copia `google-forms.local.example.json` e rinomina la copia `.google-forms.local.json`.
+2. Nel file inserisci l'URL della Web App e la stessa chiave segreta impostata in `Code.gs`.
+3. Riavvia `npm start` e apri `http://localhost:3000/host`.
+
+Il file `.google-forms.local.json` è escluso da Git e non viene servito dal sito. La chiave resta sul Mac: il browser non la riceve mai. L'endpoint di creazione accetta richieste esclusivamente dal Mac locale; non è esposto agli altri dispositivi della rete.
+
+### Cosa viene creato
+
+- Modulo intitolato **Test di prova**, con campo obbligatorio per nome e cognome.
+- Raccolta dell'indirizzo Google verificato: per rispondere è necessario accedere a un account Google.
+- Una domanda per ogni domanda estratta con il numero e i filtri selezionati nel pannello istruttore.
+- Opzioni mescolate da Google Forms per ogni partecipante; il correttore mantiene la risposta corretta anche se l'ordine cambia.
+- Un punto per domanda, correzione automatica e punteggio rilasciato immediatamente dopo l'invio (impostazione predefinita di Google Forms). Lo studente può premere **Visualizza punteggio** al termine.
+- Se **Mescola le domande** è attivo, Google Forms mescola anche l'ordine delle domande.
+
+Il timer e il bonus velocità del quiz in aula non si applicano a Google Forms. Ogni pressione di **Crea Google Form** genera un nuovo modulo. La creazione non incrementa la memoria delle domande già somministrate.
 
 ## Struttura e test
 
