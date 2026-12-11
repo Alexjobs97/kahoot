@@ -237,6 +237,225 @@ async function handleGoogleFormRequest(req, res) {
   }
 }
 
+
+const GOOGLE_FORMS_CONFIG = path.join(__dirname, '.google-forms.local.json');
+const MAX_GOOGLE_FORM_PAYLOAD = 2 * 1024 * 1024;
+
+function isLoopbackRequest(req) {
+  let hostname = '';
+  try { hostname = new URL('http://' + String(req.headers.host || '')).hostname.toLowerCase(); }
+  catch (e) { return false; }
+  const hostIsLocal = ['localhost', '127.0.0.1', '::1'].includes(hostname);
+  const remote = String(req.socket && req.socket.remoteAddress || '').toLowerCase();
+  const addressIsLocal = remote === '::1' || remote === '127.0.0.1' || remote.startsWith('::ffff:127.');
+  return hostIsLocal && addressIsLocal;
+}
+
+function readGoogleFormsConfig() {
+  try {
+    const config = JSON.parse(fs.readFileSync(GOOGLE_FORMS_CONFIG, 'utf8'));
+    const webAppUrl = String(config.webAppUrl || '').trim();
+    const sharedSecret = String(config.sharedSecret || '');
+    const parsedUrl = new URL(webAppUrl);
+    const validUrl = parsedUrl.protocol === 'https:' &&
+      parsedUrl.hostname === 'script.google.com' &&
+      /^\/macros\/s\/[^/]+\/exec\/?$/.test(parsedUrl.pathname);
+    return {
+      configured: validUrl && sharedSecret.length >= 32 && !/^CHANGE_ME/i.test(sharedSecret),
+      webAppUrl,
+      sharedSecret,
+    };
+  } catch (e) {
+    return { configured: false, webAppUrl: '', sharedSecret: '' };
+  }
+}
+
+function sendJson(res, status, value) {
+  res.writeHead(status, {
+    'Content-Type': 'application/json; charset=utf-8',
+    'Cache-Control': 'no-store',
+    'X-Content-Type-Options': 'nosniff',
+  });
+  res.end(JSON.stringify(value));
+}
+
+function readJsonRequest(req, limit = MAX_GOOGLE_FORM_PAYLOAD) {
+  return new Promise((resolve, reject) => {
+    let body = '';
+    let finished = false;
+    req.setEncoding('utf8');
+    req.on('data', (chunk) => {
+      if (finished) return;
+      body += chunk;
+      if (Buffer.byteLength(body, 'utf8') > limit) {
+        finished = true;
+        reject(new Error('Richiesta troppo grande.'));
+      }
+    });
+    req.on('end', () => {
+      if (finished) return;
+      try { resolve(JSON.parse(body || '{}')); }
+      catch (e) { reject(new Error('Il contenuto inviato non è JSON valido.')); }
+    });
+    req.on('error', (e) => {
+      if (!finished) { finished = true; reject(e); }
+    });
+  });
+}
+
+function validateGoogleFormPayload(input) {
+  if (!input || !Array.isArray(input.questions) || !input.questions.length || input.questions.length > 500) {
+    throw new Error('Il quiz deve contenere da 1 a 500 domande.');
+  }
+
+  const questions = input.questions.map((q, index) => {
+    if (!q || typeof q.text !== 'string' || !q.text.trim() || q.text.length > 1000) {
+      throw new Error('Testo non valido nella domanda ' + (index + 1) + '.');
+    }
+    if (!Array.isArray(q.options) || q.options.length < 2 || q.options.length > 4) {
+      throw new Error('La domanda ' + (index + 1) + ' deve avere da 2 a 4 opzioni.');
+    }
+    const options = q.options.map((value) => {
+      if (typeof value !== 'string' || !value.trim() || value.length > 500) {
+        throw new Error('Opzione non valida nella domanda ' + (index + 1) + '.');
+      }
+      return value.trim();
+    });
+    if (new Set(options).size !== options.length) {
+      throw new Error('La domanda ' + (index + 1) + ' contiene opzioni duplicate.');
+    }
+    return { text: q.text.trim(), options };
+  });
+
+  return {
+    questions,
+    settings: { shuffleQuestions: !!(input.settings && input.settings.shuffleQuestions) },
+  };
+}
+
+function requestAppsScript(urlValue, payload, redirectsLeft = 5, method = 'POST') {
+  return new Promise((resolve, reject) => {
+    let url;
+    try { url = new URL(urlValue); }
+    catch (e) { return reject(new Error('URL Google Apps Script non valido.')); }
+
+    if (url.protocol !== 'https:' ||
+        !['script.google.com', 'script.googleusercontent.com'].includes(url.hostname)) {
+      return reject(new Error('Reindirizzamento Google non attendibile.'));
+    }
+
+    const body = method === 'POST' ? JSON.stringify(payload) : '';
+    const headers = method === 'POST' ? {
+      'Content-Type': 'application/json; charset=utf-8',
+      'Content-Length': Buffer.byteLength(body, 'utf8'),
+    } : {};
+
+    const request = https.request({
+      protocol: 'https:',
+      hostname: url.hostname,
+      port: 443,
+      path: url.pathname + url.search,
+      method,
+      headers,
+    }, (response) => {
+      const status = response.statusCode || 0;
+      const location = response.headers.location;
+
+      if ([301, 302, 303, 307, 308].includes(status) && location) {
+        response.resume();
+        if (redirectsLeft <= 0) return reject(new Error('Troppi reindirizzamenti da Google Apps Script.'));
+        const nextUrl = new URL(location, url);
+        const preserveMethod = status === 307 || status === 308;
+        return requestAppsScript(
+          nextUrl.toString(),
+          preserveMethod ? payload : null,
+          redirectsLeft - 1,
+          preserveMethod ? method : 'GET'
+        ).then(resolve, reject);
+      }
+
+      let responseBody = '';
+      let tooLarge = false;
+      response.setEncoding('utf8');
+      response.on('data', (chunk) => {
+        if (tooLarge) return;
+        responseBody += chunk;
+        if (Buffer.byteLength(responseBody, 'utf8') > MAX_GOOGLE_FORM_PAYLOAD) {
+          tooLarge = true;
+          response.destroy(new Error('Risposta troppo grande da Google Apps Script.'));
+        }
+      });
+      response.on('end', () => {
+        if (tooLarge) return;
+        let data;
+        try { data = JSON.parse(responseBody); }
+        catch (e) {
+          return reject(new Error(
+            'Google Apps Script ha restituito una risposta non valida (HTTP ' + status +
+            '). Controlla la distribuzione Web App e i permessi.'
+          ));
+        }
+        if (status < 200 || status >= 300 || !data.ok) {
+          return reject(new Error(data.error || ('Google Apps Script ha risposto con HTTP ' + status + '.')));
+        }
+        resolve(data);
+      });
+      response.on('error', reject);
+    });
+
+    request.setTimeout(35000, () => request.destroy(new Error('Timeout durante la creazione del Google Form.')));
+    request.on('error', reject);
+    if (method === 'POST') request.write(body);
+    request.end();
+  });
+}
+
+async function handleGoogleFormRequest(req, res) {
+  if (!isLoopbackRequest(req)) return sendJson(res, 404, { ok: false, error: 'Non trovato.' });
+
+  const origin = req.headers.origin;
+  if (origin) {
+    try {
+      const originUrl = new URL(origin);
+      if (!['localhost', '127.0.0.1', '::1'].includes(originUrl.hostname) ||
+          originUrl.host !== req.headers.host) {
+        return sendJson(res, 403, { ok: false, error: 'Richiesta non autorizzata.' });
+      }
+    } catch (e) {
+      return sendJson(res, 403, { ok: false, error: 'Origine della richiesta non valida.' });
+    }
+  }
+
+  const config = readGoogleFormsConfig();
+  if (!config.configured) {
+    return sendJson(res, 503, {
+      ok: false,
+      error: 'Google Forms non è ancora configurato. Segui i passaggi nel README e crea .google-forms.local.json.',
+    });
+  }
+
+  let payload;
+  try { payload = validateGoogleFormPayload(await readJsonRequest(req)); }
+  catch (e) { return sendJson(res, 400, { ok: false, error: e.message }); }
+
+  try {
+    const result = await requestAppsScript(config.webAppUrl, Object.assign({
+      secret: config.sharedSecret,
+    }, payload));
+    if (!result.responderUrl || !result.editUrl) {
+      throw new Error('Google non ha restituito i link del modulo.');
+    }
+    return sendJson(res, 200, {
+      ok: true,
+      responderUrl: result.responderUrl,
+      editUrl: result.editUrl,
+    });
+  } catch (e) {
+    console.error('Errore Google Forms:', e.message);
+    return sendJson(res, 502, { ok: false, error: e.message || 'Errore durante la creazione del Google Form.' });
+  }
+}
+
 function start(port = parseInt(process.env.PORT, 10) || 3000) {
   const engine = QuizEngine.create();
   const rooms = engine.rooms;
@@ -246,6 +465,7 @@ function start(port = parseInt(process.env.PORT, 10) || 3000) {
     try { pathname = decodeURIComponent(new URL(req.url, 'http://x').pathname); } catch { res.writeHead(400); return res.end('Bad request'); }
     if (pathname === '/healthz') { res.writeHead(200, { 'Content-Type': 'text/plain' }); return res.end('ok'); }
     if (pathname === '/api/google-form/status' && req.method === 'GET') {
+      if (!isLoopbackRequest(req)) return sendJson(res, 404, { configured: false });
       const config = readGoogleFormsConfig();
       return sendJson(res, 200, { configured: config.configured });
     }
@@ -357,4 +577,4 @@ if (require.main === module) {
   }).catch((e) => { console.error('Impossibile avviare il server:', e.message); process.exit(1); });
 }
 
-module.exports = { start };
+module.exports = { start, isLoopbackRequest, validateGoogleFormPayload };
