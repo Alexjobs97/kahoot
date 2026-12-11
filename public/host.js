@@ -649,79 +649,71 @@
     return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
   }
 
-  async function checkGoogleFormsAvailability() {
+  function checkGoogleFormsAvailability() {
     const button = $('#createGoogleFormBtn');
     const hint = $('#googleFormHint');
-    if (window.QUIZ_TRANSPORT !== 'ws') {
-      button.hidden = true;
-      hint.hidden = true;
-      return;
-    }
-
+    // Forms creation runs directly from GitHub Pages; no local server required.
+    googleFormsConfigured = true;
     button.hidden = false;
-    button.disabled = true;
-    try {
-      const endpoint = new URL('./api/google-form/status', window.location.href);
-      const response = await fetch(endpoint.toString(), { cache: 'no-store' });
-      const status = await response.json();
-      googleFormsConfigured = !!(response.ok && status.configured);
-      hint.hidden = googleFormsConfigured;
-      hint.textContent = googleFormsConfigured
-        ? ''
-        : 'Per attivare Google Forms, configura una volta il collegamento nel Mac seguendo il README.';
-    } catch (e) {
-      googleFormsConfigured = false;
-      hint.hidden = false;
-      hint.textContent = 'Non riesco a verificare la configurazione Google Forms. Controlla che il server Node sia aggiornato.';
-    }
+    hint.hidden = false;
+    hint.textContent = localStorage.getItem('quiz.googleFormsWebAppUrl')
+      ? 'Crea un modulo nel tuo Google Drive: non servono Node o Cloudflare.'
+      : 'Al primo utilizzo ti verrà chiesto l’indirizzo della Web App Google Apps Script.';
     renderSetup();
   }
 
-  async function createGoogleForm() {
+  function createGoogleForm() {
     const selection = selectionState();
     if (!selection) return;
     if (selection.err) { renderSetup(); return; }
 
-    const button = $('#createGoogleFormBtn');
-    const oldLabel = button.textContent;
-    button.disabled = true;
-    button.textContent = 'Creo il modulo…';
-    showSetupErr('');
-
-    try {
-      // Usa esattamente la selezione corrente, senza incrementare quiz.usage.v1.
-      const picked = P.pickQuestions(selection.avail, sel.count, usage, { rotate: sel.rotate });
-      if (picked.error) throw new Error(picked.error);
-
-      const settings = setupSettings.get();
-      const payload = {
-        questions: picked.questions.map((q) => ({ text: q.text, options: q.options })),
-        settings: { shuffleQuestions: !!settings.shuffleQuestions },
-      };
-      const endpoint = new URL('./api/google-form', window.location.href);
-      const response = await fetch(endpoint.toString(), {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-      });
-      const data = await response.json().catch(() => ({}));
-      if (!response.ok || !data.ok) {
-        throw new Error(data.error || ('Il server ha risposto con stato ' + response.status + '.'));
+    let endpoint = localStorage.getItem('quiz.googleFormsWebAppUrl') || '';
+    if (!endpoint) {
+      endpoint = (window.prompt(
+        'Incolla l’indirizzo della Web App Google Apps Script (URL che termina con /exec):'
+      ) || '').trim();
+      if (!endpoint) return;
+      if (!/^https:\/\/script\.google\.com\/macros\/s\/[^\s]+\/exec$/.test(endpoint)) {
+        showSetupErr('Indirizzo Apps Script non valido. Deve essere l’URL della Web App che termina con /exec.');
+        return;
       }
-      if (!data.responderUrl || !data.editUrl) throw new Error('Google non ha restituito i link del modulo.');
-
-      $('#googleFormQr').src = googleFormQrDataUrl(data.responderUrl);
-      $('#googleFormResponderLink').href = data.responderUrl;
-      $('#googleFormResponderLink').textContent = data.responderUrl;
-      $('#googleFormEditLink').href = data.editUrl;
-      $('#googleFormCopyBtn').dataset.url = data.responderUrl;
-      $('#googleFormDialog').showModal();
-    } catch (e) {
-      showSetupErr('Non riesco a creare il Google Form: ' + (e && e.message ? e.message : 'errore sconosciuto'));
-    } finally {
-      button.textContent = oldLabel;
-      renderSetup();
+      localStorage.setItem('quiz.googleFormsWebAppUrl', endpoint);
     }
+
+    // Usa esattamente la selezione corrente, senza incrementare quiz.usage.v1.
+    const picked = P.pickQuestions(selection.avail, sel.count, usage, { rotate: sel.rotate });
+    if (picked.error) { showSetupErr(picked.error); return; }
+
+    const settings = setupSettings.get();
+    const payload = {
+      questions: picked.questions.map((q) => ({ text: q.text, options: q.options })),
+      settings: { shuffleQuestions: !!settings.shuffleQuestions },
+    };
+
+    // Un normale POST HTML evita i limiti CORS di Apps Script da GitHub Pages.
+    const targetName = 'quizGoogleFormsResult';
+    const resultWindow = window.open('about:blank', targetName);
+    if (!resultWindow) {
+      showSetupErr('Il browser ha bloccato la nuova scheda. Consenti i popup per questa pagina e riprova.');
+      return;
+    }
+    resultWindow.document.write('<!doctype html><title>Creazione Google Form</title><p style="font:16px sans-serif;padding:24px">Creazione del modulo in corso…</p>');
+    resultWindow.document.close();
+
+    const form = document.createElement('form');
+    form.method = 'POST';
+    form.action = endpoint;
+    form.target = targetName;
+    form.acceptCharset = 'UTF-8';
+    const field = document.createElement('input');
+    field.type = 'hidden';
+    field.name = 'payload';
+    field.value = JSON.stringify(payload);
+    form.appendChild(field);
+    document.body.appendChild(form);
+    form.submit();
+    form.remove();
+    showSetupErr('');
   }
 
   $('#createGoogleFormBtn').addEventListener('click', createGoogleForm);
