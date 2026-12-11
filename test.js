@@ -3,7 +3,7 @@
 const assert = require('assert');
 const fs = require('fs');
 const WebSocket = require('ws');
-const { start } = require('./server.js');
+const { start, isLoopbackRequest, validateGoogleFormPayload } = require('./server.js');
 const { parse } = require('./public/parser.js');
 const QuizDocx = require('./public/docx.js');
 
@@ -77,6 +77,29 @@ function testDocxExport() {
   assert.ok(zip.includes(Buffer.from('Qual è la capitale d’Italia?')));
   assert.ok(zip.includes(Buffer.from('Bonus velocità: attivo')));
   ok('DOCX generato come archivio OOXML con titolo, domande e riepilogo impostazioni');
+}
+
+
+/* ───────── configurazione Google Forms ───────── */
+function testGoogleFormsValidation() {
+  console.log('Google Forms (validazione locale)');
+  const valid = validateGoogleFormPayload({
+    questions: [{ text: 'Qual è la capitale d’Italia?', options: ['Roma', 'Milano', 'Napoli', 'Torino'] }],
+    settings: { shuffleQuestions: true, mode: 'timed', timeLimit: 30, speedBonus: true },
+  });
+  assert.strictEqual(valid.questions.length, 1);
+  assert.strictEqual(valid.questions[0].options[0], 'Roma');
+  assert.strictEqual(valid.settings.shuffleQuestions, true);
+  assert.throws(() => validateGoogleFormPayload({
+    questions: [{ text: 'Domanda', options: ['A', 'A', 'B', 'C'] }],
+  }), /duplicate|duplicate|duplicate/i);
+  assert.throws(() => validateGoogleFormPayload({ questions: [] }), /1 a 500/);
+
+  const localReq = { headers: { host: 'localhost:3000' }, socket: { remoteAddress: '::ffff:127.0.0.1' } };
+  const lanReq = { headers: { host: '192.168.1.10:3000' }, socket: { remoteAddress: '192.168.1.20' } };
+  assert.strictEqual(isLoopbackRequest(localReq), true);
+  assert.strictEqual(isLoopbackRequest(lanReq), false);
+  ok('validazione domande, risposte corrette e protezione endpoint loopback-only');
 }
 
 /* ───────── client WebSocket ───────── */
@@ -441,6 +464,7 @@ async function testServerQuestions() {
     testParser();
     testCategories();
     testDocxExport();
+    testGoogleFormsValidation();
     await testServerQuestions();
     await testTimedGame();
     await testWaitGame();
