@@ -66,6 +66,15 @@ function doPost(e) {
           },
           location: { index: 0 }
         }
+      },
+      {
+        createItem: {
+          item: {
+            title: 'Domande',
+            pageBreakItem: {}
+          },
+          location: { index: 1 }
+        }
       }
     ];
 
@@ -96,7 +105,7 @@ function doPost(e) {
               }
             }
           },
-          location: { index: index + 1 }
+          location: { index: index + 2 }
         }
       });
     });
