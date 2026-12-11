@@ -1,26 +1,15 @@
 /**
- * Quiz in Aula — Google Forms bridge.
- *
- * Deploy this project as a Web App:
- *   Execute as: Me
- *   Who has access: Anyone
- *
- * The endpoint is protected by SHARED_SECRET. The same secret is stored only
- * in this script and in .google-forms.local.json on the Mac.
+ * Quiz in Aula — Google Forms bridge for the static GitHub Pages site.
+ * Deploy as a Web App with: Execute as Me; Who has access: Only myself.
+ * The browser submits a normal HTML form POST; no API key or CORS is needed.
  */
 
-const SHARED_SECRET = 'REPLACE_WITH_A_RANDOM_SECRET_AT_LEAST_32_CHARACTERS_LONG';
 const FORMS_API_ROOT = 'https://forms.googleapis.com/v1';
 
 function doPost(e) {
   let formId = null;
   try {
-    const payload = JSON.parse(e && e.postData && e.postData.contents || '{}');
-    if (!SHARED_SECRET ||
-        SHARED_SECRET.indexOf('REPLACE_') === 0 ||
-        payload.secret !== SHARED_SECRET) {
-      return jsonOutput({ ok: false, error: 'Richiesta non autorizzata.' });
-    }
+    const payload = JSON.parse(e && e.parameter && e.parameter.payload || '{}');
 
     const questions = validateQuestions(payload.questions);
     const settings = payload.settings || {};
@@ -152,22 +141,13 @@ function doPost(e) {
       throw new Error('Google non ha restituito i link del modulo.');
     }
 
-    return jsonOutput({
-      ok: true,
-      responderUrl: responderUrl,
-      editUrl: editUrl
-    });
+    return resultPage(responderUrl, editUrl);
   } catch (error) {
     // If creation failed part-way through, move the incomplete form to Trash.
     if (formId) {
       try { DriveApp.getFileById(formId).setTrashed(true); } catch (ignored) {}
     }
-    return jsonOutput({
-      ok: false,
-      error: error && error.message
-        ? error.message
-        : 'Errore sconosciuto durante la creazione del modulo.'
-    });
+    return errorPage(error && error.message ? error.message : 'Errore sconosciuto durante la creazione del modulo.');
   }
 }
 
@@ -226,6 +206,40 @@ function formsApiRequest(method, path, body) {
     throw new Error('Google Forms API (' + status + '): ' + detail);
   }
   return data;
+}
+
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, function (ch) {
+    return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch];
+  });
+}
+
+function resultPage(responderUrl, editUrl) {
+  const student = escapeHtml(responderUrl);
+  const editor = escapeHtml(editUrl);
+  return HtmlService.createHtmlOutput(
+    '<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1">' +
+    '<title>Google Form creato</title><style>' +
+    'body{font:16px system-ui,sans-serif;max-width:680px;margin:48px auto;padding:0 20px;color:#172033}' +
+    'a{overflow-wrap:anywhere;color:#1769aa}.card{padding:24px;border:1px solid #d8dee8;border-radius:14px}' +
+    '.primary{display:inline-block;background:#1769aa;color:white;padding:12px 18px;border-radius:8px;text-decoration:none;margin:12px 0}' +
+    '</style></head><body><div class="card"><h1>Google Form creato</h1>' +
+    '<p>Il modulo <strong>Test di prova</strong> è stato creato nel tuo Google Drive.</p>' +
+    '<p>Condividi questo link con gli studenti:</p><p><a class="primary" href="' + student + '" target="_blank" rel="noopener">Apri il modulo per gli studenti</a></p>' +
+    '<p><a href="' + student + '">' + student + '</a></p>' +
+    '<hr><p><a href="' + editor + '" target="_blank" rel="noopener">Apri il modulo per modificarlo</a></p>' +
+    '<p>Gli studenti devono accedere con il proprio account Google. Il punteggio viene mostrato dopo l’invio.</p>' +
+    '</div></body></html>'
+  ).setTitle('Google Form creato');
+}
+
+function errorPage(message) {
+  return HtmlService.createHtmlOutput(
+    '<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1">' +
+    '<title>Errore Google Forms</title></head><body style="font:16px system-ui,sans-serif;max-width:680px;margin:48px auto;padding:0 20px">' +
+    '<h1>Non è stato possibile creare il modulo</h1><p>' + escapeHtml(message) + '</p>' +
+    '<p>Controlla la configurazione Google Apps Script e riprova dalla pagina del quiz.</p></body></html>'
+  ).setTitle('Errore Google Forms');
 }
 
 function jsonOutput(value) {
