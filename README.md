@@ -109,43 +109,47 @@ PUBLIC_URL=https://....trycloudflare.com npm start
 
 Oppure carica la cartella su un hosting con WebSocket (Render, Railway, Fly.io…): comando di avvio `npm start`, porta da `PORT`.
 
-## Creare Google Forms dal Mac (facoltativo, gratuito)
+## Creare Google Forms da GitHub Pages (facoltativo, gratuito)
 
-La funzione **Crea Google Form** è disponibile soltanto quando il sito viene avviato dal server Node. Per creare i moduli dal Mac basta aprire `http://localhost:3000/host`: **non serve Cloudflare Tunnel**. Il Mac contatta Google in uscita e i moduli vengono salvati nel tuo Drive.
+La funzione **Crea Google Form** è utilizzabile direttamente dalla pagina pubblica GitHub Pages: non devi avviare Node, usare il Terminale o avviare Cloudflare. Il browser invia le domande selezionate a un progetto Google Apps Script, che crea il modulo nel tuo Google Drive.
 
-### 1. Crea il ponte Google Apps Script
+### 1. Configura Google Apps Script (una sola volta)
 
 1. Apri [script.google.com](https://script.google.com) con l'account Google nel cui Drive vuoi salvare i moduli e crea un nuovo progetto.
 2. Sostituisci il contenuto di `Code.gs` con `google-apps-script/Code.gs` di questa repository.
-3. Nelle impostazioni del progetto attiva **Mostra il file manifest `appsscript.json`** e sostituisci il manifest con `google-apps-script/appsscript.json`.
-4. In `Code.gs`, sostituisci `REPLACE_WITH_A_RANDOM_SECRET_AT_LEAST_32_CHARACTERS_LONG` con una chiave casuale di almeno 32 caratteri. Puoi generarne una nel Terminale del Mac con `openssl rand -hex 32`. Non pubblicarla e non inviarla agli studenti.
-5. Nel progetto Google Cloud associato ad Apps Script abilita **Google Forms API**. Il codice usa l'API REST con il token OAuth di Apps Script.
-6. Seleziona la funzione `authorizeGoogleForms` nell'editor e premi **Esegui**. Accetta le autorizzazioni richieste. La funzione crea e cestina subito un modulo temporaneo per verificare accesso a Drive e Forms API.
+3. Nelle impostazioni del progetto attiva **Mostra il file manifest `appsscript.json`** e sostituiscilo con `google-apps-script/appsscript.json`.
+4. Nel progetto Google Cloud associato ad Apps Script abilita **Google Forms API**.
+5. Nell'editor, apri il menu a tendina delle funzioni accanto a **Esegui**, seleziona `authorizeGoogleForms` e premi **Esegui**. Accetta le autorizzazioni richieste. Se il menu mostra ancora `myFunction`, seleziona manualmente `authorizeGoogleForms`: non devi ricreare `myFunction`.
+6. La funzione di autorizzazione crea e cestina subito un modulo temporaneo per verificare l'accesso a Drive e Forms API.
 
-### 2. Pubblica il ponte
+### 2. Pubblica la Web App
 
 1. Premi **Deploy → New deployment** e scegli **Web app**.
-2. Imposta **Execute as: Me** e **Who has access: Anyone**. È necessario perché il Mac deve poter chiamare il ponte; l'endpoint controlla una chiave segreta prima di creare qualsiasi modulo.
-3. Premi **Deploy**, autorizza se richiesto e copia l'URL della Web App, che termina in `/exec`.
+2. Imposta **Execute as: Me**.
+3. Imposta **Who has access: Only myself**. È importante: il progetto viene eseguito con i tuoi permessi e crea moduli nel tuo Drive. Non renderlo accessibile a tutti.
+4. Premi **Deploy**, autorizza se richiesto e copia l'URL della Web App, che termina in `/exec`.
 
-### 3. Collega il Mac
+Quando utilizzerai il pulsante, assicurati di essere già autenticato nel browser con lo stesso account Google che ha pubblicato la Web App.
 
-1. Nella cartella principale del progetto (la stessa di `server.js`) copia `google-forms.local.example.json` e rinomina la copia `.google-forms.local.json`.
-2. Nel file inserisci l'URL della Web App e la stessa chiave segreta impostata in `Code.gs`.
-3. Riavvia `npm start` e apri `http://localhost:3000/host`.
+### 3. Usa il pulsante su GitHub Pages
 
-Il file `.google-forms.local.json` è escluso da Git e non viene servito dal sito. La chiave resta sul Mac: il browser non la riceve mai. L'endpoint di creazione accetta richieste esclusivamente dal Mac locale; non è esposto agli altri dispositivi della rete.
+1. Apri normalmente [il pannello istruttore](https://alexjobs97.github.io/kahoot/host.html).
+2. Seleziona numero di domande e categorie.
+3. Premi **Crea Google Form**. Al primo utilizzo incolla l'URL `/exec` della Web App.
+4. L'indirizzo viene salvato nel browser; non dovrai reinserirlo a ogni utilizzo. Il browser apre una nuova scheda che mostra il link studenti e quello per modificare il modulo.
+
+Non è necessario scaricare lo ZIP, usare `npm start` o avviare Cloudflare. L'invio avviene tramite un normale modulo HTML, così non dipende dalle limitazioni CORS delle richieste JavaScript tra GitHub Pages e Google Apps Script.
 
 ### Cosa viene creato
 
 - Modulo intitolato **Test di prova**, con campo obbligatorio per nome e cognome.
-- Raccolta dell'indirizzo Google verificato: per rispondere è necessario accedere a un account Google.
+- Raccolta dell'indirizzo Google verificato: per rispondere è necessario accedere al proprio account Google.
 - Una domanda per ogni domanda estratta con il numero e i filtri selezionati nel pannello istruttore.
-- Opzioni mescolate da Google Forms per ogni partecipante; il correttore mantiene la risposta corretta anche se l'ordine cambia.
-- Un punto per domanda, correzione automatica e punteggio rilasciato immediatamente dopo l'invio (impostazione predefinita di Google Forms). Lo studente può premere **Visualizza punteggio** al termine.
+- Opzioni mescolate da Google Forms per ogni partecipante; il correttore mantiene la risposta giusta anche se l'ordine cambia.
+- Un punto per domanda, correzione automatica e punteggio rilasciato immediatamente dopo l'invio.
 - Se **Mescola le domande** è attivo, Google Forms mescola anche l'ordine delle domande.
 
-Il timer e il bonus velocità del quiz in aula non si applicano a Google Forms. Ogni pressione di **Crea Google Form** genera un nuovo modulo. La creazione non incrementa la memoria delle domande già somministrate.
+Il timer e il bonus velocità del quiz in aula non si applicano ai moduli Google. Ogni pressione di **Crea Google Form** genera un nuovo modulo. La creazione non incrementa la memoria delle domande già somministrate.
 
 ## Struttura e test
 
