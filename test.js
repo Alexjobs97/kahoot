@@ -5,6 +5,7 @@ const fs = require('fs');
 const WebSocket = require('ws');
 const { start } = require('./server.js');
 const { parse } = require('./public/parser.js');
+const QuizDocx = require('./public/docx.js');
 
 let passed = 0;
 const ok = (name) => { passed++; console.log('  ✔', name); };
@@ -52,6 +53,30 @@ function testParser() {
   assert.strictEqual(r.questions.length, 0);
   assert.ok(r.errors.length >= 1);
   ok('file senza domande → errore chiaro');
+}
+
+
+/* ───────── esportazione DOCX ───────── */
+function testDocxExport() {
+  console.log('Esportazione DOCX');
+  const bytes = QuizDocx.buildDocx({
+    questions: [
+      { text: 'Qual è la capitale d’Italia?', options: ['Roma', 'Milano', 'Napoli', 'Torino'] },
+      { text: 'Quanti lati ha un esagono?', options: ['Sei', 'Cinque', 'Sette', 'Otto'] },
+    ],
+    settings: { mode: 'timed', timeLimit: 30, speedBonus: true, shuffleQuestions: true },
+  });
+  assert.ok(bytes instanceof Uint8Array);
+  assert.deepStrictEqual(Array.from(bytes.slice(0, 4)), [0x50, 0x4b, 0x03, 0x04], 'firma ZIP valida');
+  const zip = Buffer.from(bytes);
+  assert.ok(zip.includes(Buffer.from('[Content_Types].xml')));
+  assert.ok(zip.includes(Buffer.from('word/document.xml')));
+  const xmlStart = zip.indexOf(Buffer.from('<?xml'));
+  assert.ok(xmlStart >= 0);
+  assert.ok(zip.includes(Buffer.from('Test di prova')));
+  assert.ok(zip.includes(Buffer.from('Qual è la capitale d’Italia?')));
+  assert.ok(zip.includes(Buffer.from('Bonus velocità: attivo')));
+  ok('DOCX generato come archivio OOXML con titolo, domande e riepilogo impostazioni');
 }
 
 /* ───────── client WebSocket ───────── */
@@ -415,6 +440,7 @@ async function testServerQuestions() {
   try {
     testParser();
     testCategories();
+    testDocxExport();
     await testServerQuestions();
     await testTimedGame();
     await testWaitGame();

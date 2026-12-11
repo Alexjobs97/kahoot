@@ -401,7 +401,12 @@
     const s = selectionState();
     $('#selPanel').hidden = !s;
     $('#titlePanel').hidden = !s;
-    if (!s) { $('#createBtn').disabled = true; $('#tryBtn').disabled = true; return; }
+    if (!s) {
+      $('#createBtn').disabled = true;
+      $('#tryBtn').disabled = true;
+      $('#downloadDocxBtn').disabled = true;
+      return;
+    }
 
     if (sel.count == null) { sel.count = Math.min(20, s.p.questions.length); saveSel(); }
     const inp = $('#countInput');
@@ -431,6 +436,7 @@
       : 'Estrazione completamente casuale, senza memoria di quelle già uscite.';
     $('#createBtn').disabled = !!s.err;
     $('#tryBtn').disabled = !!s.err;
+    $('#downloadDocxBtn').disabled = !!s.err;
   }
 
   $('#countInput').addEventListener('input', (e) => {
@@ -557,6 +563,69 @@
   }
 
   $('#tryBtn').addEventListener('click', startPreview);
+
+  // Esporta il quiz selezionato come vero DOCX. L'esportazione non incrementa usage:
+  // solo una stanza creata e confermata dal server conta come quiz somministrato.
+  function shuffleForExport(items) {
+    const out = items.slice();
+    const cryptoApi = window.crypto;
+    for (let i = out.length - 1; i > 0; i--) {
+      let j;
+      if (cryptoApi && cryptoApi.getRandomValues) {
+        const range = i + 1;
+        const limit = Math.floor(4294967296 / range) * range;
+        const buf = new Uint32Array(1);
+        do { cryptoApi.getRandomValues(buf); } while (buf[0] >= limit);
+        j = buf[0] % range;
+      } else {
+        j = Math.floor(Math.random() * (i + 1));
+      }
+      const tmp = out[i]; out[i] = out[j]; out[j] = tmp;
+    }
+    return out;
+  }
+
+  function downloadDocx() {
+    const selection = selectionState();
+    if (!selection) return;
+    if (selection.err) { renderSetup(); return; }
+    if (!window.QuizDocx || typeof window.QuizDocx.buildDocx !== 'function') {
+      showSetupErr('Il modulo di esportazione DOCX non è disponibile. Ricarica la pagina e riprova.');
+      return;
+    }
+
+    try {
+      showSetupErr('');
+      const settings = setupSettings.get();
+      const picked = P.pickQuestions(selection.avail, sel.count, usage, { rotate: sel.rotate });
+      if (picked.error) { showSetupErr(picked.error); return; }
+
+      // L'ordine delle domande segue l'impostazione scelta; le opzioni sono sempre mescolate.
+      const orderedQuestions = settings.shuffleQuestions
+        ? shuffleForExport(picked.questions)
+        : picked.questions.slice();
+      const questions = orderedQuestions.map((q) => ({
+        text: q.text,
+        options: shuffleForExport(q.options),
+      }));
+
+      const bytes = window.QuizDocx.buildDocx({ questions, settings });
+      const blob = new Blob([bytes], {
+        type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+      });
+      const url = URL.createObjectURL(blob);
+      const a = h('a', { href: url, download: 'test-di-prova.docx' });
+      document.body.append(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 30000);
+    } catch (e) {
+      showSetupErr('Non riesco a creare il documento: ' + (e && e.message ? e.message : 'errore sconosciuto'));
+    }
+  }
+
+  $('#downloadDocxBtn').addEventListener('click', downloadDocx);
+
 
 
 
