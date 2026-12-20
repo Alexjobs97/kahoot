@@ -680,8 +680,9 @@
       localStorage.setItem('quiz.googleFormsWebAppUrl', endpoint);
     }
 
-    // Usa esattamente la selezione corrente, senza incrementare quiz.usage.v1.
-    const picked = P.pickQuestions(selection.avail, sel.count, usage, { rotate: sel.rotate });
+    // Ogni Google Form è un campione indipendente: estrai casualmente dal pool
+    // filtrato, senza applicare la rotazione storica e senza aggiornare quiz.usage.v1.
+    const picked = P.pickQuestions(selection.avail, sel.count, {}, { rotate: false });
     if (picked.error) { showSetupErr(picked.error); return; }
 
     const settings = setupSettings.get();
