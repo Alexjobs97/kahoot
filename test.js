@@ -402,6 +402,19 @@ function testCategories() {
   const hits = new Array(10).fill(0); const ten = big.slice(0, 10);
   for (let i = 0; i < 3000; i++) hits[P.pickQuestions(ten, 1, {}, { rotate: false }).questions[0].n - 1]++;
   assert.ok(hits.every((h) => h > 200 && h < 400), 'distribuzione ' + hits.join(',')); ok('sorteggio uniforme (3000 estrazioni su 10 domande)');
+
+  // Regressione Google Forms: anche con contatori storici molto diversi, il campione
+  // deve poter includere domande già uscite spesso, perché i moduli sono prove indipendenti.
+  const skewedUsage = {};
+  big.forEach((q, i) => { skewedUsage[P.hashQ(q)] = i + 1; });
+  const forcedRandomValues = big.map((q, i) => (i >= 70 && i < 75) ? (i - 70) / 1000 : 0.6 + i / 1000);
+  let randomIndex = 0;
+  const formSample = P.pickQuestions(big, 5, skewedUsage, {
+    rotate: false,
+    rnd: () => forcedRandomValues[randomIndex++],
+  });
+  assert.deepStrictEqual(formSample.questions.map((q) => q.n), [71, 72, 73, 74, 75]);
+  ok('Google Forms: estrazione casuale indipendente dalla rotazione storica');
 }
 
 async function testServerQuestions() {
